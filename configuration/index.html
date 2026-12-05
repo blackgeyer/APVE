@@ -474,7 +474,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Action blocks">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re2j-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RE2J Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RE2J Patterns">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -844,7 +855,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Action blocks">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re2j-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RE2J Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RE2J Patterns">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1129,14 +1151,20 @@ This mode <strong>is incompatible with punishments and warns</strong>. Consequen
 <li><code>duration</code> — punishment duration. Supports time units: <code>s</code> (seconds), <code>m</code> (minutes), <code>h</code> (hours), <code>d</code> (days).</li>
 <li><code>type</code> — punishment type: <code>mute</code>, <code>ban</code>, <code>banip</code> or <code>kick</code>.</li>
 <li><code>blocking</code> — if true, APVE will block the violating message from being delivered to chat.</li>
-<li><code>censor</code> — if true, APVE will replace the violating word with asterisks instead of blocking the entire message. <strong>Not applicable when <code>blocking</code> is true.</strong></li>
+<li><code>block-notify</code> — if true, APVE will send a "blocking-reason" message to a violator.</li>
+<li><code>censor</code> — if true, APVE will replace the violating word with asterisks (***) instead of blocking the entire message. <strong>Not applicable when <code>blocking</code> is true.</strong></li>
+<li><code>censor-notify</code> — if true, APVE will send a "censor-reason" message to a violator.</li>
+</ul>
+<h2 id="re2j-patterns">RE2J Patterns</h2>
+<ul>
+<li><code>re2j-patterns:</code> —
+Each validation block has its own RE2J pattern list; these are initially empty, but you can always add your own custom patterns to them. If a pattern matches a sentence, the word is flagged as a violation, depending on which violation block the pattern is located in. Since the word is checked for RE2J pattern matches AFTER it has been normalized, the pattern should NOT check the word for transliterated or English words. “Why RE2J and not java.util.regex?” you might ask. The answer is simple: java.util.regex is simply not optimized and creates a host of ReDoS vulnerabilities, whereas RE2J operates at blazing speeds, bypassing any ReDoS threats. However, this solution also has limitations, such as the lack of lookahead/lookbehind and other complex features; nevertheless, for this use case [checking if a word matches a pattern], this is not critical. Standard java.util.regex patterns are only sometimes compatible with RE2J, so be sure to validate the pattern before writing it to the configuration. Also, make sure to write patterns in such a way that the YAML parser does not serialize them to Base64; this is a common issue that breaks the pattern system in APVE.</li>
 </ul>
 <h3 id="warn-block">Warn block</h3>
 <p>Controls the warning system. Warns are issued to the violator before a punishment is applied, if <code>warns-is-enabled</code> is true.</p>
 <ul>
 <li><code>warn-limit</code> — the number of warns after which the punishment is applied.</li>
-<li><code>warn-limit-is-enabled</code> — whether to apply a punishment upon reaching the warn limit.</li>
-<li><code>warn_reset_when_server_restarts</code> — if true, warns are reset on server restart.</li>
+<li><code>warn-limit-is-enabled</code> — whether to apply a punishment upon reaching the warn limit. (useless)</li>
 <li><code>temporary-warns</code> — if true, warns expire after the period defined by <code>warn-reset-time</code>.</li>
 <li><code>warn-reset-time</code> — time after which warns are reset (e.g. <code>1h</code>).</li>
 <li><code>warn_reset_count</code> — number of warns removed when the reset timer expires.</li>
@@ -1146,7 +1174,6 @@ This mode <strong>is incompatible with punishments and warns</strong>. Consequen
   warn-limit: 2
   warn-limit-is-enabled: true
 
-  warn_reset_when_server_restarts: true
   temporary-warns: true
   warn-reset-time: 1h
   warn_reset_count: 2

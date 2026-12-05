@@ -409,11 +409,37 @@
 
 
 <h1 id="normalizer-work">Normalizer Work</h1>
-<p>Before every word check for violation, <strong>APVE normalizes it</strong> with <code>TextNormalizer</code> class to avoid filter bypasses like b-a-d-w-o-r-d or mрA3b.</p>
-<p><code>TextNormalizer</code> clears message from every Unicode, diacritical marks, minecraft colors (like <code>&amp;a</code>), symbols, numbers. It translates homoglyphs and leet speak to their latinic identical (Or to their similar). It also removes repeated letters that appear consecutively. (e.g. <code>baaaaaad wooooord</code> —&gt; <code>bad word</code>, <code>insignificant fuuck</code> —&gt; <code>insignificant fuck</code>)</p>
-<p>Additionally, it transliterates all non-Latin characters into the Latin alphabet. If a character lacks a direct Latin equivalent, the closest matching letter combination is used.</p>
-<p>All words to dictionaries <strong>should be</strong> writted only in translit with latinic alphabet, without any symbol, number, space or uppercase letter.</p>
-<p>Below has been showed the human readable <code>TextNormalizer</code> normalizing table:</p>
+<p>Before every word check for violation, <strong>APVE normalizes it</strong> with the <code>TextNormalizer</code> class to prevent filter bypasses like b-a-d-w-o-r-d or mрA3b.</p>
+<p><code>TextNormalizer</code> runs the following steps. First, it removes Minecraft color codes (<code>&amp;a</code>, <code>§c</code>, <code>&amp;#ff00ff</code>, <code>&amp;x&amp;f&amp;f&amp;0&amp;0&amp;0&amp;0</code>), invisible characters, and control characters. Then it converts the text to NFKC form and lowercases it, after which combining marks (diacritics) are removed. Next, each character passes through the transliteration table and leet speak replacements, and anything that is not a Latin letter, digit, or space is removed. Finally, consecutive repeated identical characters are collapsed (<code>baaaaaad wooooord</code> → <code>bad word</code>, <code>insignificant fuuck</code> → <code>insignificant fuck</code>).</p>
+<p>The class returns four normalization variants in the <code>NormalizedResult</code> record:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smartText</code></td>
+<td>Full normalization: transliteration, leet replacements, removal of non-Latin characters, collapsing of repeats</td>
+</tr>
+<tr>
+<td><code>rudeText</code></td>
+<td>Removes digits and punctuation before transliteration, then removes non-Latin characters and collapses repeats</td>
+</tr>
+<tr>
+<td><code>despondentText</code></td>
+<td>Transliterates the text, keeping only <code>a-z</code>, <code>0-9</code>, spaces, dots, hyphens, and underscores</td>
+</tr>
+<tr>
+<td><code>domainText</code></td>
+<td>Base cleaning only, plus replacement of <code>(dot)</code>, <code>[dot]</code>, <code>{dot}</code>, and <code>dot</code> with a period, with spaces around periods removed</td>
+</tr>
+</tbody>
+</table>
+<p>All words in dictionaries <strong>should be stored</strong> only in transliterated Latin form, without symbols, digits, spaces, or uppercase letters. The check for violations uses the field that matches the type of check.</p>
+<p>The normalization table used in the code is shown below.</p>
 <pre><code class="language-text">    Transliteration
 
     а —&gt; a       б —&gt; b       в —&gt; v       г —&gt; g
@@ -424,41 +450,34 @@
     у —&gt; u       ф —&gt; f       х —&gt; h       ц —&gt; c
     ч —&gt; ch      ш —&gt; sh      щ —&gt; sch     ъ —&gt; empty
     ы —&gt; y       ь —&gt; b       э —&gt; e       ю —&gt; yu
-    я —&gt; ya      
+    я —&gt; ya
 
-    Diacritical Transliteration
-    α —&gt; a       β —&gt; b       γ —&gt; g
-    δ —&gt; d       ε —&gt; e       η —&gt; n       θ —&gt; th
-    ι —&gt; i       κ —&gt; k       λ —&gt; l       μ —&gt; m
-    ν —&gt; v       ο —&gt; o       π —&gt; p       ρ —&gt; r
-    σ —&gt; s       τ —&gt; t       υ —&gt; u       χ —&gt; x
-    ψ —&gt; ps      ω —&gt; w       ø —&gt; o       ð —&gt; d
-    þ —&gt; th      æ —&gt; ae      œ —&gt; oe      ŋ —&gt; n
-    ß —&gt; s       ł —&gt; l       đ —&gt; d       ħ —&gt; h
-    ĸ —&gt; k       ı —&gt; i       
+    Greek and Latin transliteration
+    α —&gt; a       β —&gt; b       γ —&gt; y       δ —&gt; d
+    ε —&gt; e       η —&gt; n       θ —&gt; th      ι —&gt; i
+    κ —&gt; k       λ —&gt; l       μ —&gt; u       ν —&gt; v
+    ο —&gt; o       π —&gt; p       ρ —&gt; r       σ —&gt; o
+    τ —&gt; t       υ —&gt; u       χ —&gt; x       ω —&gt; w
+    ø —&gt; o       ð —&gt; o       þ —&gt; b       æ —&gt; ae
+    œ —&gt; oe      ŋ —&gt; n       ß —&gt; b       ł —&gt; l
+    đ —&gt; d       ħ —&gt; h       ĸ —&gt; k       ı —&gt; i
 
-    Leet Speak convertion
-    0 —&gt; o       1 —&gt; i
-    3 —&gt; z       4 —&gt; ch      5 —&gt; s       6 —&gt; b
-    8 —&gt; b       @ —&gt; a       $ —&gt; s       ! —&gt; i
-    | —&gt; i       + —&gt; t       € —&gt; e       £ —&gt; l
-    ¥ —&gt; y       
+    Leet Speak conversion (SmartBrother)
+    0 —&gt; o       1 —&gt; i       ! —&gt; i       | —&gt; i
+    3 —&gt; e       € —&gt; e       4 —&gt; ch      + —&gt; ch
+    5 —&gt; s       6 —&gt; b       8 —&gt; b
+    @ —&gt; a       $ —&gt; a       £ —&gt; l       ¥ —&gt; y
 
     Symbol cleaning
-    § —&gt; empty   * —&gt; empty   _ —&gt; empty
-    - —&gt; empty   . —&gt; empty   , —&gt; empty   / —&gt; empty
-    \ —&gt; empty   ~ —&gt; empty   ` —&gt; empty   ' —&gt; empty
-    &quot; —&gt; empty   = —&gt; empty   ^ —&gt; empty   # —&gt; empty
-    &amp; —&gt; empty   ( —&gt; empty   ) —&gt; empty   [ —&gt; empty
-    ] —&gt; empty   { —&gt; empty   } —&gt; empty
+    RudeBrother: removes all digits and punctuation (\p{Punct})
+    DespondentBrother: removes all characters except a-z, 0-9, spaces, '.', '-', '_'
+    SmartBrother: removes all characters except a-z, 0-9, and spaces
 
     Patterns
 
-    (?i)[&amp;§]([0-9a-fk-or]|#[0-9a-f]{6}|x([&amp;§][0-9a-f]){6})&quot;) Clears every minecraft legacy color 
-
-    [\\p{Cf}\\p{Cc}\\u200B-\\u200D\\uFEFF\\u00AD] Clears every invisible chars
-
-    (&quot;\\p{M}&quot;) Clears combining marks (Diacritical)
+    (?i)[&amp;§]([0-9a-fk-or]|#[0-9a-f]{6}|x([&amp;§][0-9a-f]){6})   Removes Minecraft color codes
+    [\p{Cf}\p{Cc}\x{200B}-\x{200D}\x{FEFF}\x{00AD}]            Removes invisible and control characters
+    \p{M}                                                      Removes combining marks (diacritics)
 </code></pre>
 
 
