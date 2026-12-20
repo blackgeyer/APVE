@@ -24,6 +24,9 @@ import org.blackgeyer.apve.command.*;
 import org.blackgeyer.apve.nci.PunishmentManager;
 import org.blackgeyer.apve.etc.NotificationManager;
 import org.blackgeyer.apve.engine.ScheduleManager;
+import org.blackgeyer.apve.engine.TextNormalizer;
+
+// hi
 
 public class apve extends JavaPlugin implements Listener {
 
@@ -53,13 +56,14 @@ public class apve extends JavaPlugin implements Listener {
         getLogger().info("Reloading configuration...");
         saveDefaultConfig();
         saveDefaultAdWords();
+        saveDefaultNormalizationTable();
 
         LocalizationManager localizationManager = new LocalizationManager(this);
         localizationManager.applyLocalization();
 
         YamlConfiguration yamlConfig = (YamlConfiguration) getConfig();
 
-        FoolProof foolProof = new FoolProof(yamlConfig);
+        FoolProof foolProof = new FoolProof(yamlConfig, getDataFolder());
         FoolProof.ValidationResult result = foolProof.validateAll();
 
         List<String> totalWarnings = result.warnings();
@@ -103,6 +107,8 @@ public class apve extends JavaPlugin implements Listener {
                 return;
             }
         }
+        TextNormalizer.setTable(result.normalizationTable());
+
         ScheduleManager.init(this);
         setupSuspiciousLogger();
         setupMaliciousLogger();
@@ -140,13 +146,14 @@ public class apve extends JavaPlugin implements Listener {
 
     public synchronized ReloadStatus performReload() {
         reloadConfig();
+        saveDefaultNormalizationTable();
 
         LocalizationManager localizationManager = new LocalizationManager(this);
         localizationManager.applyLocalization();
 
         YamlConfiguration yamlConfig = (YamlConfiguration) getConfig();
 
-        FoolProof foolProof = new FoolProof(yamlConfig);
+        FoolProof foolProof = new FoolProof(yamlConfig, getDataFolder());
         FoolProof.ValidationResult result = foolProof.validateAll();
 
         List<String> totalWarnings = result.warnings();
@@ -171,6 +178,7 @@ public class apve extends JavaPlugin implements Listener {
                 ScheduleManager.get().runGlobalLater(() -> {
                 getServer().getPluginManager().disablePlugin(this);
             }, 1L);
+                return ReloadStatus.FAIL;
             } else {
                 YamlConfiguration defConfig = getDefaultConfig();
                 getLogger().warning(String.format("Configuration errors found on reload (Severity %d/4). The plugin may use default values for safety. Use at your own risk!", maxSeverity));
@@ -186,6 +194,8 @@ public class apve extends JavaPlugin implements Listener {
                 return ReloadStatus.WITH_ERRORS;
             }
         }
+
+        TextNormalizer.setTable(result.normalizationTable());
 
         NetworkChatInterceptor.loadConfig(getConfig(), result);
 
@@ -247,6 +257,13 @@ public class apve extends JavaPlugin implements Listener {
         return maliciousLogger;
     }
     
+    private void saveDefaultNormalizationTable() {
+        File file = new File(getDataFolder(), "normalizationTable.json");
+        if (!file.exists()) {
+            saveResource("normalizationTable.json", false);
+        }
+    }
+
     private void saveDefaultAdWords() {
     File file = new File(getDataFolder(), "ad-words.yml");
     if (!file.exists()) {
