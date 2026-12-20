@@ -13,6 +13,236 @@ thresholds:
   high: 0.78
   medium: 0.57
 
+# Must be configured to your punishment plugin syntax
+punishments:
+  mute-command: mute %player% %duration% %reason%
+  ban-command: ban %player% %duration% %reason%
+  banip-command: banip %ip% %duration% %reason%
+  kick-command: kick %player% %reason%
+
+  punishments-is-enabled: true
+
+  # If true, APVE will automatically set aproppiate command syntax automaticaly based on the installed punishment plugin.
+  # Detectable plugins (NOT AN ADVERTISEMENT):
+  # LibertyBans
+  # AdvancedBans
+  # LiteBans
+  auto-detect-plugin: true
+
+  perm-keywords:
+    - permanent
+    - perm
+    - infinity
+    - inf
+    - "-1"
+
+priority:
+  caps: 1
+  spam: 2
+  insult: 3
+  adult-content: 4
+  family-insult: 5
+  staff-insult: 6
+  soc-media-dist: 7
+  ad-dist: 8
+
+# If true, the plugin will not apply any warn/censor/blocking etc. to the violators. Plugin will only log every violate.
+# This mode is incompatible with punishments and warns. Consequently, if you enable this mode with another auctions, A.P.V.E's work will aborted.
+audit-mode: false
+
+# If false, APVE will not send messages about player's violations to the console.
+console-log: true
+
+# If true, APVE will send notifies about player's violations in game to the player's, which has apve.violation.notify permission.
+notifies: false
+
+# If there are no message keys below this note, don't worry, plugin will generate this keys from selected localization after a first server start after putting APVE jar file into the plugins directory.
+
+warns:
+  warns-is-enabled: true
+  # APVE will apply an action only if player EXCEEDES the warn limit.
+  warn-limit-is-enabled: true
+  warn-limit: 2
+
+  temporary-warns: true
+  warn-reset-time: 1h
+  warn-reset-count: 2
+  warn-notify: true
+
+insult:
+  # Must be writted only with latynic symbols
+  re2j-patterns:
+   # -
+  is-enabled: true
+  punishment-is-enabled: true
+  duration: 30m
+  type: mute
+  # APVE will apply an action only if player EXCEEDES the warn limit.
+
+  # If false, APVE will not send a warning message to the violator
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+family-insult:
+  re2j-patterns:
+  #   -
+  is-enabled: true
+  punishment-is-enabled: true
+  duration: 8h
+  type: mute
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+ad-dist:
+  re2j-patterns:
+  #   -
+  is-enabled: true
+  punishment-is-enabled: true
+  duration: 30d
+  type: banip
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+soc-media-dist:
+  re2j-patterns:
+  #   -
+  is-enabled: true
+  punishment-is-enabled: true
+  duration: 180m
+  type: ban
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+adult-content:
+  re2j-patterns:
+  #    -
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute
+  duration: 8h
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+staff-insult:
+  re2j-patterns:
+  #   -
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute
+  duration: 12h
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+spam:
+  is-enabled: true
+  punishment-is-enabled: true
+  max-similar-messages: 3
+  time-window-seconds: 60
+  similarity-threshold: 0.9
+  type: mute
+  duration: 20m
+
+  warn-notify: false
+  blocking: false
+  block-notify: true
+
+caps:
+  is-enabled: true
+  punishment-is-enabled: false
+  min-message-length: 6
+  min-caps-percentage: 70
+  type: mute
+  duration: 15m
+
+  warn-notify: false
+  blocking: false
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+intercepted-commands:
+  - msg
+  - w
+  - tell
+  - m
+  - whisper
+  - pm
+  - r
+  - reply
+  - bc
+  - broadcast
+  - tc
+  - nc
+  - etell
+  - emsg
+
+# Because specific text normalization, domains like .gg must be written with only one symbol (g, not gg) Also, write domains without dots.
+blocked-domains:
+  - ru
+  - com
+  - net
+  - org
+  - g
+  - io
+  - xyz
+  - site
+  - online
+  - top
+  - me
+  - fun
+  - top
+  - pw
+  - mc
+  - fun
+  - pro
+  - su
+  - eu
+  - io
+  - online
+  - uk
+  - ph
+  - be
+  - tv
+  - 20tps
+  - apexnodes
+  - aurorix
+  - glamurnodes
+  - solidhost
+  - aternos
+  - minehut
+  - exaroton
+  - rasphost
+  - estamonhost
+  - hosterfy
+  - corehost
+  - campfirehosting
+  - mcziehost
+  - minecrafthost
+  - failxsrv
+
 # 1. Insult words
 insult-words:
   - eblan
@@ -458,236 +688,6 @@ staff-tituls:
   - moderator
   - moder
   - owner
-
-# Must be configured to your punishment plugin syntax
-punishments:
-  mute-command: mute %player% %duration% %reason%
-  ban-command: ban %player% %duration% %reason%
-  banip-command: banip %ip% %duration% %reason%
-  kick-command: kick %player% %reason%
-
-  punishments-is-enabled: true
-
-  # If true, APVE will automatically set aproppiate command syntax automaticaly based on the installed punishment plugin.
-  # Detectable plugins (NOT AN ADVERTISEMENT):
-  # LibertyBans
-  # AdvancedBans
-  # LiteBans
-  auto-detect-plugin: true
-
-  perm-keywords:
-    - permanent
-    - perm
-    - infinity
-    - inf
-    - "-1"
-
-priority:
-  caps: 1
-  spam: 2
-  insult: 3
-  adult-content: 4
-  family-insult: 5
-  staff-insult: 6
-  soc-media-dist: 7
-  ad-dist: 8
-
-# If true, the plugin will not apply any warn/censor/blocking etc. to the violators. Plugin will only log every violate.
-# This mode is incompatible with punishments and warns. Consequently, if you enable this mode with another auctions, A.P.V.E's work will aborted.
-audit-mode: false
-
-# If false, APVE will not send messages about player's violations to the console.
-console-log: true
-
-# If true, APVE will send notifies about player's violations in game to the player's, which has apve.violation.notify permission.
-notifies: false
-
-# If there are no message keys below this note, don't worry, plugin will generate this keys from selected localization after a first server start after putting APVE jar file into the plugins directory.
-
-warns:
-  warns-is-enabled: true
-  # APVE will apply an action only if player EXCEEDES the warn limit.
-  warn-limit-is-enabled: true
-  warn-limit: 2
-
-  temporary-warns: true
-  warn-reset-time: 1h
-  warn-reset-count: 2
-  warn-notify: true
-
-insult:
-  # Must be writted only with latynic symbols
-  re2j-patterns:
-   # -
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 30m
-  type: mute
-  # APVE will apply an action only if player EXCEEDES the warn limit.
-
-  # If false, APVE will not send a warning message to the violator
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-family-insult:
-  re2j-patterns:
-  #   -
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 8h
-  type: mute
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-ad-dist:
-  re2j-patterns:
-  #   -
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 30d
-  type: banip
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-soc-media-dist:
-  re2j-patterns:
-  #   -
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 180m
-  type: ban
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-adult-content:
-  re2j-patterns:
-  #    -
-  is-enabled: true
-  punishment-is-enabled: true
-  type: mute
-  duration: 8h
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-staff-insult:
-  re2j-patterns:
-  #   -
-  is-enabled: true
-  punishment-is-enabled: true
-  type: mute
-  duration: 12h
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-spam:
-  is-enabled: true
-  punishment-is-enabled: true
-  max-similar-messages: 3
-  time-window-seconds: 60
-  similarity-threshold: 0.9
-  type: mute
-  duration: 20m
-
-  warn-notify: false
-  blocking: false
-  block-notify: true
-
-caps:
-  is-enabled: true
-  punishment-is-enabled: false
-  min-message-length: 6
-  min-caps-percentage: 70
-  type: mute
-  duration: 15m
-
-  warn-notify: false
-  blocking: false
-  block-notify: true
-  censor: false
-  censor-notify: false
-
-intercepted-commands:
-  - msg
-  - w
-  - tell
-  - m
-  - whisper
-  - pm
-  - r
-  - reply
-  - bc
-  - broadcast
-  - tc
-  - nc
-  - etell
-  - emsg
-
-# Because specific text normalization, domains like .gg must be written with only one symbol (g, not gg) Also, write domains without dots.
-blocked-domains:
-  - ru
-  - com
-  - net
-  - org
-  - g
-  - io
-  - xyz
-  - site
-  - online
-  - top
-  - me
-  - fun
-  - top
-  - pw
-  - mc
-  - fun
-  - pro
-  - su
-  - eu
-  - io
-  - online
-  - uk
-  - ph
-  - be
-  - tv
-  - 20tps
-  - apexnodes
-  - aurorix
-  - glamurnodes
-  - solidhost
-  - aternos
-  - minehut
-  - exaroton
-  - rasphost
-  - estamonhost
-  - hosterfy
-  - corehost
-  - campfirehosting
-  - mcziehost
-  - minecrafthost
-  - failxsrv
 
 command-msg:
   check:

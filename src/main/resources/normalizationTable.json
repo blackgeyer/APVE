@@ -1,0 +1,73 @@
+{
+  "_comment": "A.P.V.E normalization tables. Keys starting with '_' are ignored. Regexes use RE2 syntax (no lookaheads/backreferences). Remember to double every backslash inside JSON strings. Pipeline of every brother: father.baseClean -> pre-strip-pattern -> char-map -> translit -> strip-pattern -> collapse-duplicates -> trim.",
+  "schema-version": 1,
+
+  "father": {
+    "_comment": "Shared base cleaning + the transliteration table used by all brothers.",
+    "unicode-form": "NFKC",
+    "color-pattern": "(?i)[&§]([0-9a-fk-or]|#[0-9a-f]{6}|x([&§][0-9a-f]){6})",
+    "invisible-pattern": "[\\p{Cf}\\p{Cc}\\x{200B}-\\x{200D}\\x{FEFF}\\x{00AD}]",
+    "combining-marks-pattern": "\\p{M}",
+
+    "translit": {
+      "а": "a",  "б": "b",  "в": "v",  "г": "g",  "д": "d",
+      "е": "e",  "ё": "e",  "ж": "zh", "з": "z",  "и": "i",
+      "й": "y",  "к": "k",  "л": "l",  "м": "m",  "н": "n",
+      "о": "o",  "п": "p",  "р": "r",  "с": "s",  "т": "t",
+      "у": "u",  "ф": "f",  "ц": "c",  "ч": "ch",
+      "ш": "sh", "щ": "sch","ъ": "",   "ы": "y",  "ь": "b",
+      "э": "e",  "ю": "yu", "я": "ya", "х": "h",
+
+      "α": "a",  "β": "b",  "γ": "y",  "δ": "d",  "ε": "e",
+      "η": "n",  "θ": "th", "ι": "i",  "κ": "k",  "λ": "l",
+      "μ": "u",  "ν": "v",  "ο": "o",  "π": "p",  "ρ": "r",
+      "σ": "o",  "τ": "t",  "υ": "u",  "χ": "x",
+      "ω": "w",
+
+      "ø": "o",  "ð": "o",  "þ": "b",  "æ": "ae", "œ": "oe",
+      "ŋ": "n",  "ß": "b",  "ł": "l",  "đ": "d",  "ħ": "h",
+      "ĸ": "k",  "ı": "i"
+    },
+
+    "domain": {
+      "dot-pattern": "(\\(dot\\)|\\[dot\\]|\\{dot\\}|\\bdot\\b)",
+      "dot-replacement": ".",
+      "dot-spacing-pattern": "\\s*\\.\\s*"
+    }
+  },
+
+  "smart": {
+    "_comment": "Leet-speak aware: digits/symbols are turned into letters.",
+    "char-map": {
+      "0": "o",
+      "1": "i", "!": "i", "|": "i",
+      "3": "e", "€": "e",
+      "4": "ch", "+": "ch",
+      "5": "s",
+      "6": "b", "8": "b",
+      "@": "a", "$": "a",
+      "£": "l",
+      "¥": "y"
+    },
+    "use-translit": true,
+    "strip-pattern": "[^a-z0-9\\s]",
+    "collapse-duplicates": true
+  },
+
+  "rude": {
+    "_comment": "Digits and punctuation are removed BEFORE transliteration.",
+    "char-map": {},
+    "use-translit": true,
+    "pre-strip-pattern": "[\\d[:punct:]]",
+    "strip-pattern": "[^a-z0-9\\s]",
+    "collapse-duplicates": true
+  },
+
+  "despondent": {
+    "_comment": "Keeps digits, dots, dashes and underscores (links, nicknames).",
+    "char-map": {},
+    "use-translit": true,
+    "strip-pattern": "[^a-z0-9\\s\\.\\-_]",
+    "collapse-duplicates": true
+  }
+}
