@@ -298,6 +298,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalizer Work
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -314,6 +332,119 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#normalizationtablejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalizationTable.json
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="normalizationTable.json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#father" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        father
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smart-rude-despondent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smart, rude, despondent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-normalization-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default normalization table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-adding-a-new-alphabet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: adding a new alphabet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -393,6 +524,108 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#normalizationtablejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalizationTable.json
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="normalizationTable.json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#father" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        father
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smart-rude-despondent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smart, rude, despondent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-normalization-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default normalization table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-adding-a-new-alphabet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: adding a new alphabet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -410,37 +643,199 @@
 
 <h1 id="normalizer-work">Normalizer Work</h1>
 <p>Before every word check for violation, <strong>APVE normalizes it</strong> with the <code>TextNormalizer</code> class to prevent filter bypasses like b-a-d-w-o-r-d or mрA3b.</p>
+<p>All rules of the normalizer (transliteration, leet speak, cleanup patterns) are stored in the <strong><code>normalizationTable.json</code></strong> file inside the plugin folder (<code>plugins/APVE/normalizationTable.json</code>) and can be fully customized. Nothing is hardcoded: <code>TextNormalizer</code> only loads the table and applies it. The default table that ships with the plugin is shown at the end of this page.</p>
 <p><code>TextNormalizer</code> runs the following steps. First, it removes Minecraft color codes (<code>&amp;a</code>, <code>§c</code>, <code>&amp;#ff00ff</code>, <code>&amp;x&amp;f&amp;f&amp;0&amp;0&amp;0&amp;0</code>), invisible characters, and control characters. Then it converts the text to NFKC form and lowercases it, after which combining marks (diacritics) are removed. Next, each character passes through the transliteration table and leet speak replacements, and anything that is not a Latin letter, digit, or space is removed. Finally, consecutive repeated identical characters are collapsed (<code>baaaaaad wooooord</code> → <code>bad word</code>, <code>insignificant fuuck</code> → <code>insignificant fuck</code>).</p>
 <p>The class returns four normalization variants in the <code>NormalizedResult</code> record:</p>
 <table>
 <thead>
 <tr>
 <th>Field</th>
+<th>Section in JSON</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>smartText</code></td>
+<td><code>smart</code></td>
 <td>Full normalization: transliteration, leet replacements, removal of non-Latin characters, collapsing of repeats</td>
 </tr>
 <tr>
 <td><code>rudeText</code></td>
+<td><code>rude</code></td>
 <td>Removes digits and punctuation before transliteration, then removes non-Latin characters and collapses repeats</td>
 </tr>
 <tr>
 <td><code>despondentText</code></td>
+<td><code>despondent</code></td>
 <td>Transliterates the text, keeping only <code>a-z</code>, <code>0-9</code>, spaces, dots, hyphens, and underscores</td>
 </tr>
 <tr>
 <td><code>domainText</code></td>
+<td><code>father.domain</code></td>
 <td>Base cleaning only, plus replacement of <code>(dot)</code>, <code>[dot]</code>, <code>{dot}</code>, and <code>dot</code> with a period, with spaces around periods removed</td>
 </tr>
 </tbody>
 </table>
 <p>All words in dictionaries <strong>should be stored</strong> only in transliterated Latin form, without symbols, digits, spaces, or uppercase letters. The check for violations uses the field that matches the type of check.</p>
-<p>The normalization table used in the code is shown below.</p>
-<pre><code class="language-text">    Transliteration
+<blockquote>
+<p><strong>Important:</strong> dictionaries are normalized with the same table. If you change the table, run <code>/apve reload</code> so that everything is rebuilt using the new rules.</p>
+</blockquote>
+<h2 id="normalizationtablejson">normalizationTable.json</h2>
+<p>The file has four sections and a version number:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema-version</code></td>
+<td>Format version. Must be <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>father</code></td>
+<td>Shared part: base cleaning, the transliteration table and domain handling. Used by all modes.</td>
+</tr>
+<tr>
+<td><code>smart</code></td>
+<td>Settings of the Smart mode.</td>
+</tr>
+<tr>
+<td><code>rude</code></td>
+<td>Settings of the Rude mode.</td>
+</tr>
+<tr>
+<td><code>despondent</code></td>
+<td>Settings of the Despondent mode.</td>
+</tr>
+</tbody>
+</table>
+<p>Keys that start with <code>_</code> (for example <code>"_comment"</code>) are ignored and can be used for your own notes.</p>
+<h3 id="father"><code>father</code></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unicode-form</code></td>
+<td>Unicode normalization form: <code>NFC</code>, <code>NFD</code>, <code>NFKC</code> or <code>NFKD</code>. Default is <code>NFKC</code>.</td>
+</tr>
+<tr>
+<td><code>color-pattern</code></td>
+<td>Regular expression for Minecraft color codes.</td>
+</tr>
+<tr>
+<td><code>invisible-pattern</code></td>
+<td>Regular expression for invisible and control characters.</td>
+</tr>
+<tr>
+<td><code>combining-marks-pattern</code></td>
+<td>Regular expression for combining marks (diacritics).</td>
+</tr>
+<tr>
+<td><code>translit</code></td>
+<td>Transliteration table: a character as the key, its Latin replacement as the value. Shared by all modes.</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>Domain handling: <code>dot-pattern</code> (what is treated as a dot), <code>dot-replacement</code> and <code>dot-spacing-pattern</code> (spaces around dots to remove).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="smart-rude-despondent"><code>smart</code>, <code>rude</code>, <code>despondent</code></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char-map</code></td>
+<td>no</td>
+<td>Character replacements applied <strong>before</strong> <code>translit</code> (leet speak). The key is exactly one character.</td>
+</tr>
+<tr>
+<td><code>use-translit</code></td>
+<td>yes</td>
+<td><code>true</code> to apply <code>father.translit</code> in this mode.</td>
+</tr>
+<tr>
+<td><code>pre-strip-pattern</code></td>
+<td>no</td>
+<td>Regular expression removed <strong>before</strong> the replacements (used by <code>rude</code> to remove digits and punctuation).</td>
+</tr>
+<tr>
+<td><code>strip-pattern</code></td>
+<td>yes</td>
+<td>Regular expression removed <strong>after</strong> the replacements. Everything that matches is deleted.</td>
+</tr>
+<tr>
+<td><code>collapse-duplicates</code></td>
+<td>yes</td>
+<td><code>true</code> to collapse consecutive identical characters into one.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="processing-order">Processing order</h3>
+<p>Every mode processes the text in the same order:</p>
+<ol>
+<li><code>father</code> base cleaning (color codes → invisible characters → Unicode form → lowercase → combining marks)</li>
+<li><code>pre-strip-pattern</code> (if set)</li>
+<li><code>char-map</code>, and if the character is not found there, <code>translit</code> (when <code>use-translit</code> is <code>true</code>)</li>
+<li><code>strip-pattern</code></li>
+<li><code>collapse-duplicates</code> (if enabled)</li>
+<li>Trimming of leading and trailing spaces</li>
+</ol>
+<h3 id="editing-rules">Editing rules</h3>
+<ul>
+<li>The file must be saved in <strong>UTF-8</strong>.</li>
+<li>All regular expressions use <strong>RE2 syntax</strong> (no lookaheads or backreferences). Inside JSON every backslash must be doubled: write <code>\\p{M}</code> instead of <code>\p{M}</code>. The POSIX class <code>[:punct:]</code> replaces Java's <code>\p{Punct}</code>.</li>
+<li>Keys in <code>translit</code> and <code>char-map</code> must be exactly <strong>one character</strong>.</li>
+<li>Values in <code>translit</code> and <code>char-map</code> can be up to 8 characters long and may contain only <code>a-z</code>, <code>0-9</code>, space, <code>.</code>, <code>_</code> and <code>-</code>. An empty value (<code>""</code>) deletes the character, as the Russian hard sign (<code>ъ</code>) does by default.</li>
+<li>After editing, run <code>/apve reload</code>. If the file is deleted, the default copy is created again on the next server start.</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<p>The table is checked by the plugin on every start and every reload.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What triggers it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>A single bad entry in <code>translit</code> or <code>char-map</code> (wrong key, wrong value)</td>
+<td>The entry is skipped, a warning is printed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cyrillic text turns into an empty string after normalization</td>
+<td>The plugin works, but Cyrillic violations will not be detected</td>
+</tr>
+<tr>
+<td>4 (critical)</td>
+<td>The file is missing, empty, larger than 1 MB or not valid JSON; a mandatory section or parameter is missing; <code>schema-version</code> is not <code>1</code>; an invalid regular expression; or the table destroys ordinary text (the self-test <code>Hello World</code> becomes an empty string)</td>
+<td>The plugin is disabled, nothing is loaded with a broken table</td>
+</tr>
+</tbody>
+</table>
+<p>Unknown keys are not an error: they are ignored and a warning is printed.</p>
+<h2 id="default-normalization-table">Default normalization table</h2>
+<p>This is the table shipped in the default <code>normalizationTable.json</code>.</p>
+<pre><code class="language-text">    Transliteration (father.translit)
 
     а —&gt; a       б —&gt; b       в —&gt; v       г —&gt; g
     д —&gt; d       е —&gt; e       ё —&gt; e       ж —&gt; zh
@@ -462,23 +857,34 @@
     œ —&gt; oe      ŋ —&gt; n       ß —&gt; b       ł —&gt; l
     đ —&gt; d       ħ —&gt; h       ĸ —&gt; k       ı —&gt; i
 
-    Leet Speak conversion (SmartBrother)
+    Leet Speak conversion (smart.char-map)
     0 —&gt; o       1 —&gt; i       ! —&gt; i       | —&gt; i
     3 —&gt; e       € —&gt; e       4 —&gt; ch      + —&gt; ch
     5 —&gt; s       6 —&gt; b       8 —&gt; b
     @ —&gt; a       $ —&gt; a       £ —&gt; l       ¥ —&gt; y
 
     Symbol cleaning
-    RudeBrother: removes all digits and punctuation (\p{Punct})
-    DespondentBrother: removes all characters except a-z, 0-9, spaces, '.', '-', '_'
-    SmartBrother: removes all characters except a-z, 0-9, and spaces
+    rude:        pre-strip-pattern removes all digits and punctuation ([\d[:punct:]]),
+                 strip-pattern removes everything except a-z, 0-9 and spaces
+    despondent:  strip-pattern removes all characters except a-z, 0-9, spaces, '.', '-', '_'
+    smart:       strip-pattern removes all characters except a-z, 0-9, and spaces
 
-    Patterns
+    Patterns (father)
 
-    (?i)[&amp;§]([0-9a-fk-or]|#[0-9a-f]{6}|x([&amp;§][0-9a-f]){6})   Removes Minecraft color codes
-    [\p{Cf}\p{Cc}\x{200B}-\x{200D}\x{FEFF}\x{00AD}]            Removes invisible and control characters
-    \p{M}                                                      Removes combining marks (diacritics)
+    (?i)[&amp;§]([0-9a-fk-or]|#[0-9a-f]{6}|x([&amp;§][0-9a-f]){6})   color-pattern: removes Minecraft color codes
+    [\p{Cf}\p{Cc}\x{200B}-\x{200D}\x{FEFF}\x{00AD}]            invisible-pattern: removes invisible and control characters
+    \p{M}                                                      combining-marks-pattern: removes combining marks (diacritics)
 </code></pre>
+<h2 id="example-adding-a-new-alphabet">Example: adding a new alphabet</h2>
+<p>To make the filter understand, for example, Ukrainian letters that are missing from the default table, add them to <code>father.translit</code>:</p>
+<pre><code class="language-json">&quot;translit&quot;: {
+  &quot;і&quot;: &quot;i&quot;,
+  &quot;ї&quot;: &quot;yi&quot;,
+  &quot;є&quot;: &quot;ye&quot;,
+  &quot;ґ&quot;: &quot;g&quot;
+}
+</code></pre>
+<p>Then run <code>/apve reload</code> and check the result with <code>/apve check &lt;text&gt;</code>.</p>
 
 
 
