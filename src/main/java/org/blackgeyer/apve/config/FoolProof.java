@@ -3,12 +3,19 @@ package org.blackgeyer.apve.config;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import com.google.re2j.Pattern;
+import org.blackgeyer.apve.engine.NormalizationTable;
 
 public class FoolProof {
 
     private final YamlConfiguration config;
+    private final File dataFolder;
 
     public static final String[] LATINIC_KEYS = {
             "insult-words", "family-insult-words", "family-roots",
@@ -26,7 +33,13 @@ public class FoolProof {
     public static final Set<String> PUNISHMENT_TYPE = Set.of("mute", "ban", "banip", "none", "kick");
 
     public FoolProof(YamlConfiguration config) {
+        this(config, null);
+    }
+
+    /** dataFolder = plugin data folder where normalizationTable.json lives (null = validate the bundled copy). */
+    public FoolProof(YamlConfiguration config, File dataFolder) {
         this.config = config;
+        this.dataFolder = dataFolder;
     }
 
     public record ConfigError(String path, String message, int severity) {
@@ -75,7 +88,9 @@ public class FoolProof {
 
         validateCommandMessages(errors);
 
-        return new ValidationResult(errors, warnings, priorityMap, cachedDictionaries, blockedDomains, interceptedCommands);
+        NormalizationTable normalizationTable = validateNormalizationTable(errors, warnings);
+
+        return new ValidationResult(errors, warnings, priorityMap, cachedDictionaries, blockedDomains, interceptedCommands, normalizationTable);
     }
 
     private void validateThresholds(List<ConfigError> errors) {
@@ -321,6 +336,47 @@ public class FoolProof {
         }
     }
 
+    /**
+     * Loads and validates normalizationTable.json. Structural damage (missing file, broken JSON, missing sections,
+     * invalid regex, table that destroys ordinary text) is severity 4; bad single entries are severity 2 and skipped.
+     * Returns the compiled table, or null if it is unusable.
+     */
+    private NormalizationTable validateNormalizationTable(List<ConfigError> errors, List<String> warnings) {
+        final String file = NormalizationTable.FILE_NAME;
+        String json;
+        try {
+            if (dataFolder != null) {
+                File f = new File(dataFolder, file);
+                if (!f.isFile()) {
+                    errors.add(new ConfigError(file, "File '" + file + "' was not found in the plugin folder.", 4));
+                    return null;
+                }
+                json = Files.readString(f.toPath(), StandardCharsets.UTF_8);
+            } else {
+                try (InputStream in = getClass().getResourceAsStream("/" + file)) {
+                    if (in == null) {
+                        errors.add(new ConfigError(file, "Default '" + file + "' not found inside plugin JAR resource.", 4));
+                        return null;
+                    }
+                    json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                }
+            }
+        } catch (IOException e) {
+            errors.add(new ConfigError(file, "Failed to read '" + file + "' (must be valid UTF-8): " + e.getMessage(), 4));
+            return null;
+        }
+
+        NormalizationTable.ParseResult parsed = NormalizationTable.parse(json);
+        for (NormalizationTable.Issue issue : parsed.issues()) {
+            String where = issue.path() == null ? file : file + " -> " + issue.path();
+            errors.add(new ConfigError(where, "[" + where + "] " + issue.message(), issue.severity()));
+        }
+        for (String w : parsed.warnings()) {
+            warnings.add("[" + file + "] " + w);
+        }
+        return parsed.table();
+    }
+
     private void validateCommandMessages(List<ConfigError> errors) {
         if (!config.contains("command-msg")) {
             errors.add(new ConfigError("command-msg", "Mandatory section 'command-msg' is missing.", 4));
@@ -441,7 +497,8 @@ public class FoolProof {
             Map<String, Integer> priorityMap,
             Map<String, Set<String>> dictionaries,
             Set<String> blockedDomains,
-            Set<String> interceptedCommands
+            Set<String> interceptedCommands,
+            NormalizationTable normalizationTable
     ) {
         public boolean hasErrors() { return !errors.isEmpty(); }
         public boolean hasWarnings() { return !warnings.isEmpty(); }
