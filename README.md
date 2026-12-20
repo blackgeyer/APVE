@@ -4,12 +4,12 @@
 ![API](https://img.shields.io/badge/Dependency-PacketEvents-orange.svg)
 ![Folia Supported](https://img.shields.io/badge/Folia-Supported-brightgreen.svg)
 
-> **Author / Автор:** blackgeyer | **Version / Версия:** 1.4.5 | **License / Лицензия:** GPLv3  
+> **Author / Автор:** blackgeyer | **Version / Версия:** 1.5.0 | **License / Лицензия:** GPLv3  
 > 📹 **Plugin Showcase / Видео с демонстрацией:** [Watch on YouTube](https://youtu.be/tICOrnjpwYc?si=7kcUQCJTbV0Q8HvM)
 
 > **Documentation**: https://blackgeyer.github.io/APVE/
 
-> **Discord**: https://discord.gg/TvgqnJNKXW
+> **Contact**:blackgeyer@tuta.io
 
 ---
 
@@ -32,6 +32,7 @@ APVE: High-performance, fully asynchronous Minecraft chat moderation plugin. Des
   * **Rude Mode:** Aggressively strips all digits and special characters (such as `|`, `?`, etc.) to isolate pure text for core dictionary checks.
   * **Smart Mode:** Intelligent leetspeak and symbol decoding that substitutes characters like `|` or `!` with their intended alphabetic equivalents.
   * **Despondent Mode:** Preserves digits and special characters without transformation, designed specifically to detect patterns like domain names or server addresses (e.g., `someserver2024 xyz`).
+* **Fully Configurable Normalization Tables:** Nothing in the normalizer is hardcoded. Every transliteration table (Cyrillic, Greek and other alphabets), every leetspeak substitution map and every cleanup pattern (color codes, invisible characters, diacritics, domain handling) lives in a single editable `normalizationTable.json`. It is split into four sections: `father` (shared base cleaning and transliteration) and one section for each mode: `smart`, `rude` and `despondent`. Add your own alphabets, change leetspeak mappings or rewrite the strip patterns without touching the code. The file is validated on every start and reload: a broken entry is skipped with a warning, while critical damage (broken JSON, missing sections, invalid regular expressions, a table that destroys ordinary text) stops the plugin from running with a faulty table.
 * **Offline Punishment Pipeline:** Issues warnings and executes configurable punishment commands automatically. (NOT RELATED TO OFFLINE-MODE, IT ALSO CAN WORK IN ONLINE-MODE!)
 * **Commands interception**: APVE also intercepts and checks the commands like `/whisper` or `/msg`.
  
@@ -49,12 +50,14 @@ APVE: High-performance, fully asynchronous Minecraft chat moderation plugin. Des
 ### Important Usage Notes
 * Configure `config.yml` before deploying to production to set up punishment command templates and avoid false positives.
 * Due to the internal normalization pipeline, all banned word patterns in `config.yml` must be entered using **Latin characters only** (e.g., use `shlyuha` instead of `шлюха`). Refer to `documentation.txt` for details.
+* The normalization tables are stored in `plugins/APVE/normalizationTable.json` and are fully editable. After changing them, run `/apve reload`. If you delete or break the file badly, restore it by removing it and restarting the server: the default copy is generated again.
+* Remember to double every backslash inside regular expressions in the JSON file (`\\p{M}` instead of `\p{M}`). Regular expressions use RE2 syntax.
 
 ### Commands & Permissions
 | Command | Description | Permission | Default |
 | :--- | :--- | :--- | :--- |
 | `/apve` | Base command for plugin management. | `apve.use` | OP |
-| `/apve reload` | Reloads plugin configuration. | `apve.reload` | OP |
+| `/apve reload` | Reloads plugin configuration and normalization tables. | `apve.reload` | OP |
 | `/apve warns show {player}` | Displays current warning count for a player. | `apve.warns.show` | OP |
 | `/apve warns remove {player} {amount}` | Removes a specified number of warnings from a player. | `apve.warns.remove` | OP |
 | `/apve warns clear {player}` | Resets all warnings for a player. | `apve.warns.clear` | OP |
@@ -93,6 +96,7 @@ APVE: Высокопроизводительный асинхронный пла
 * **Despondent Mode:** Сохраняет цифры и спецсимволы без изменений. Режим специально предназначен для детекта доменных имён и адресов серверов (например, `someserver2024 xyz`).
 
 
+* **Полностью настраиваемые таблицы нормализации:** В нормализаторе нет захардкоженных значений. Все таблицы транслитерации (кириллица, греческий и другие алфавиты), все карты замены leetspeak и все шаблоны очистки (цветовые коды, невидимые символы, диакритика, обработка доменов) лежат в одном редактируемом файле `normalizationTable.json`. Он разделён на четыре секции: `father` (общая базовая очистка и транслитерация) и по одной секции на каждый режим: `smart`, `rude` и `despondent`. Вы можете добавлять свои алфавиты, менять замены leetspeak и переписывать шаблоны вырезания без правки кода. Файл проверяется при каждом запуске и перезагрузке: некорректная запись пропускается с предупреждением, а критическое повреждение (сломанный JSON, отсутствующие секции, невалидные регулярные выражения, таблица, уничтожающая обычный текст) не позволяет плагину работать с неисправной таблицей.
 * **Автоматические оффлайн-наказания:** Автоматический учёт предупреждений и исполнение настраиваемых команд наказаний. (NOT RELATED TO OFFLINE-MODE, IT ALSO CAN WORK IN ONLINE-MODE!)
 * **Перехват команд:** APVE также перехватывает и проверяет личные сообщения и команды коммуникации (например, `/whisper`, `/msg` и другие).
 
@@ -110,12 +114,14 @@ APVE: Высокопроизводительный асинхронный пла
 ### Важные предупреждения
 * Перед запуском настройте `config.yml` и шаблоны команд наказаний, чтобы исключить ложные срабатывания.
 * Из-за работы нормализатора все паттерны запрещённых слов в `config.yml` вносятся **строго латиницей** (пример: `шлюха` -> `shlyuha`). Подробный разбор — в `documentation.txt`.
+* Таблицы нормализации хранятся в `plugins/APVE/normalizationTable.json` и полностью редактируются. После изменений выполните `/apve reload`. Если вы удалили файл или сильно его испортили, удалите его и перезапустите сервер: стандартная копия создастся заново.
+* Не забывайте удваивать каждый обратный слэш в регулярных выражениях внутри JSON (`\\p{M}` вместо `\p{M}`). Регулярные выражения используют синтаксис RE2.
 
 ### Команды и права
 | Команда | Описание | Право | По умолчанию |
 | :--- | :--- | :--- | :--- |
 | `/apve` | Базовая команда управления плагином. | `apve.use` | OP |
-| `/apve reload` | Перезагружает конфигурацию плагина. | `apve.reload` | OP |
+| `/apve reload` | Перезагружает конфигурацию плагина и таблицы нормализации. | `apve.reload` | OP |
 | `/apve warns show {player}` | Показывает количество предупреждений игрока. | `apve.warns.show` | OP |
 | `/apve warns remove {player} {число}` | Снимает указанное количество предупреждений. | `apve.warns.remove` | OP |
 | `/apve warns clear {player}` | Полностью очищает предупреждения игрока. | `apve.warns.clear` | OP |
