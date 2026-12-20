@@ -16,7 +16,9 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
     compileOnly("com.github.retrooper:packetevents-spigot:2.7.0")
+    compileOnly("com.google.code.gson:gson:2.11.0")
     implementation(files("libs/FoliaLib.jar"))
+    implementation(files("libs/re2j-1.8.jar"))
 }
 
 java {
@@ -40,7 +42,10 @@ fun getGitHash(): String {
 
 tasks.shadowJar {
     archiveClassifier.set("")
-    relocate("com.tcoded.folialib", "org.apve.folialib")
+
+    relocate("com.tcoded.folialib", "org.blackgeyer.apve.folialib")
+
+    relocate("com.google.re2j", "org.blackgeyer.apve.re2j")
 
     manifest {
         attributes(
