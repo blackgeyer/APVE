@@ -14,6 +14,9 @@ public class MessageAnalyzer {
     private static final Pattern IP_PATTERN = Pattern.compile("\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)[\\._,\\s\\-]){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b");
     private static final Pattern NON_LETTER_PATTERN = Pattern.compile("[^a-zA-Z\\x{0400}-\\x{04FF}]");
 
+    private static final Set<String> ENDINGS = Set.of("", "a", "y", "i", "u", "e", "o", "s", "ov", "ev", "am", "ami", "ah",
+            "om", "oy", "ey", "iy", "ie", "ih", "im", "imi", "aya", "yam", "yami");
+
     private static final int AD_DOMAIN_MAX_GAP = 12;
     private static final int AD_MAX_TLD_LEN = 6;
 
@@ -70,6 +73,7 @@ public class MessageAnalyzer {
             }
         }
 
+
         Map<String, AdMatch> ads = detectAdvertisement(rawText, res, player, immunityChecker);
         if (!ads.isEmpty()) {
             AdMatch primary = ads.values().iterator().next();
@@ -94,6 +98,10 @@ public class MessageAnalyzer {
 
             return new AnalysisResult(primary.type(), primary.matchedWord(), primary.reasonDetail(), primary.rawMatchWord(), detectedBy);
         }
+        if (!immunityChecker.hasImmunity(player, ViolationType.UNICODE)) {
+            AnalysisResult unicode = detectUnicode(rawText);
+            if (unicode != null) return unicode;
+        }
 
         if (suspicion.type != null && (rules.auditMode() || consoleLog)) {
             String prefix = rules.auditMode() ? "[AUDIT-MODE | SUSPICIOUS]" : "[SUSPICIOUS]";
@@ -105,6 +113,20 @@ public class MessageAnalyzer {
 
         return null;
     }
+
+    private AnalysisResult detectUnicode(String rawText) {
+            if (rules.customPatterns() == null) return null;
+            String censored = rawText;
+            String first = null;
+            for (Pattern pattern : rules.customPatterns().getOrDefault(ViolationType.UNICODE, List.of())) {
+                var m = pattern.matcher(rawText);
+                if (!m.find()) continue;
+                if (first == null) first = m.group();
+                censored = pattern.matcher(censored).replaceAll("***");
+            }
+            if (first == null) return null;
+            return new AnalysisResult(ViolationType.UNICODE, censored, "Forbidden symbols", first, "Raw");
+        }
 
     private Map<String, AdMatch> detectAdvertisement(String rawText, TextNormalizer.NormalizedResult res, Player player, ImmunityChecker immunityChecker) {
         boolean rawHasIp = containsIP(rawText);
@@ -134,16 +156,6 @@ public class MessageAnalyzer {
         List<int[]> ips = rangesOf(IP_PATTERN, v);
         int linkIdx = firstLinkIndex(v);
         boolean hasIp = rawHasIp || !ips.isEmpty();
-
-        if (linkIdx >= 0 || hasIp || !domains.isEmpty()) {
-            for (String social : rules.socialWords()) {
-                String s = social.toLowerCase();
-                if (v.contains(s) || compressed.contains(s)) {
-                    if (immunityChecker.hasImmunity(player, ViolationType.SOCIAL_MEDIA)) return null;
-                    return new AdMatch(ViolationType.SOCIAL_MEDIA, "Social Media Link: " + social, social);
-                }
-            }
-        }
 
         for (AhoCorasick.Match m : rules.ahoCorasick().search(compressed)) {
             if (m.type() != ViolationType.ADVERTISEMENT) continue;
@@ -219,6 +231,7 @@ public class MessageAnalyzer {
 
         String[] normWords = normalized.split("\\s+");
         List<AhoCorasick.Match> acMatches = rules.ahoCorasick().search(fullyCompressed);
+        acMatches.sort(Comparator.comparing((AhoCorasick.Match m) -> m.type() != ViolationType.XENOPHOBY || rules.insultWords().contains(m.pattern())));
 
         for (AhoCorasick.Match match : acMatches) {
             if (match.type() == ViolationType.ADVERTISEMENT) continue;
@@ -263,7 +276,9 @@ public class MessageAnalyzer {
                 ViolationType finalType = match.type();
                 if (finalType == ViolationType.INSULT) {
                     int tokenStartIdx = findTokenIndex(normWords, n_start);
-                    if (hasStaffContext(normWords, rules.staffTitles(), tokenStartIdx)) {
+                    if (hasIdentityContext(normWords, rules.identityWords(), tokenStartIdx)) {
+                        finalType = ViolationType.XENOPHOBY;
+                    } else if (hasStaffContext(normWords, rules.staffTitles(), tokenStartIdx)) {
                         finalType = ViolationType.STAFF_INSULT;
                     } else if (hasFamilyContext(normWords, rules.familyWords(), tokenStartIdx)) {
                         finalType = ViolationType.FAMILY_INSULT;
@@ -289,9 +304,12 @@ public class MessageAnalyzer {
                 boolean targetedAtStaff = hasStaffContext(normWords, rules.staffTitles(), i);
                 boolean targetedAtFamily = hasFamilyContext(normWords, rules.familyWords(), i);
 
-                if (targetedAtPronoun || targetedAtStaff || targetedAtFamily) {
+                boolean targetedAtIdentity = hasIdentityContext(normWords, rules.identityWords(), i);
+
+                if (targetedAtPronoun || targetedAtStaff || targetedAtFamily || targetedAtIdentity) {
                     ViolationType candType = ViolationType.INSULT;
-                    if (targetedAtStaff) candType = ViolationType.STAFF_INSULT;
+                    if (targetedAtIdentity) candType = ViolationType.XENOPHOBY;
+                    else if (targetedAtStaff) candType = ViolationType.STAFF_INSULT;
                     else if (targetedAtFamily) candType = ViolationType.FAMILY_INSULT;
 
                     if (!immunityChecker.hasImmunity(player, candType)) {
@@ -325,7 +343,8 @@ public class MessageAnalyzer {
 
             if (maxSim >= rules.highThreshold()) {
                 ViolationType candType = ViolationType.INSULT;
-                if (hasStaffContext(normWords, rules.staffTitles(), i)) candType = ViolationType.STAFF_INSULT;
+                if (hasIdentityContext(normWords, rules.identityWords(), i)) candType = ViolationType.XENOPHOBY;
+                else if (hasStaffContext(normWords, rules.staffTitles(), i)) candType = ViolationType.STAFF_INSULT;
                 else if (hasFamilyContext(normWords, rules.familyWords(), i)) candType = ViolationType.FAMILY_INSULT;
 
                 if (!immunityChecker.hasImmunity(player, candType)) {
@@ -333,7 +352,8 @@ public class MessageAnalyzer {
                 }
             } else if (maxSim >= rules.mediumThreshold()) {
                 ViolationType candType = ViolationType.INSULT;
-                if (hasStaffContext(normWords, rules.staffTitles(), i)) candType = ViolationType.STAFF_INSULT;
+                if (hasIdentityContext(normWords, rules.identityWords(), i)) candType = ViolationType.XENOPHOBY;
+                else if (hasStaffContext(normWords, rules.staffTitles(), i)) candType = ViolationType.STAFF_INSULT;
                 else if (hasFamilyContext(normWords, rules.familyWords(), i)) candType = ViolationType.FAMILY_INSULT;
 
                 if (!immunityChecker.hasImmunity(player, candType)) {
@@ -345,6 +365,7 @@ public class MessageAnalyzer {
         if (rules.customPatterns() != null && !rules.customPatterns().isEmpty()) {
             for (Map.Entry<ViolationType, List<Pattern>> entry : rules.customPatterns().entrySet()) {
                 ViolationType vType = entry.getKey();
+                if (vType == ViolationType.UNICODE) continue;
                 if (immunityChecker.hasImmunity(player, vType)) continue;
 
                 for (Pattern pattern : entry.getValue()) {
@@ -398,6 +419,11 @@ public class MessageAnalyzer {
                     primary.matchedWord(),
                     primary.reasonDetail() + " | Detected by: " + detectedBy + " | " + variants(res)
             );
+        }
+        AnalysisResult unicode = detectUnicode(rawText);
+        if (unicode != null) {
+            return new InspectionResult(rawText, res.smartText(), unicode.type().name(),
+                    unicode.rawMatchWord(), unicode.rawMatchWord(), unicode.reasonDetail() + " | " + variants(res));
         }
 
         if (suspicion.type != null) {
@@ -469,6 +495,24 @@ public class MessageAnalyzer {
             }
         }
         return false;
+    }
+
+    private static boolean hasIdentityContext(String[] normWords, Set<String> identityWords, int insultIndex) {
+        for (int i = 0; i < normWords.length; i++) {
+            if (i == insultIndex || Math.abs(i - insultIndex) > 4) continue;
+            for (String id : identityWords) {
+                if (isFormOf(normWords[i], id)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isFormOf(String word, String title) {
+        if (word.equals(title)) return true;
+        String stem = title.replaceAll("[aeiouyb]+$", "");
+        if (title.endsWith("ec")) stem = title.substring(0, title.length() - 2) + "c";
+        return (word.startsWith(title) && ENDINGS.contains(word.substring(title.length())))
+                || (stem.length() >= 3 && word.startsWith(stem) && ENDINGS.contains(word.substring(stem.length())));
     }
 
     private static boolean isCaps(String rawText, int minLength, int minPct) {

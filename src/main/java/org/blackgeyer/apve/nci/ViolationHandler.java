@@ -50,8 +50,8 @@ public class ViolationHandler implements MessageAnalyzer.SpamChecker {
     public void handleChatViolation(Plugin plugin, Player player, PunishmentManager pm, NotificationManager nm,
                                     PacketReceiveEvent event, String rawText, AnalysisResult result,
                                     GlobalConfig cfg, boolean auditMode, Logger maliciousLogger) {
-        ViolationRule rule = cfg.rules().get(result.type());
-        if (!rule.enabled()) return;
+            Rule rule = cfg.ruleFor(result.type());
+        if (rule == null || !rule.enabled()) return;
 
         if (auditMode) {
             maliciousLogger.warning(String.format(
@@ -79,6 +79,8 @@ public class ViolationHandler implements MessageAnalyzer.SpamChecker {
         if (isCensored && !isBlocked) {
             if (result.type() == ViolationType.CAPS) {
                 finalMessage = finalMessage.toLowerCase();
+            } else if (result.type() == ViolationType.UNICODE) {
+                 finalMessage = result.matchedWord();
             } else if (!result.rawMatchWord().isEmpty()) {
                 finalMessage = finalMessage.replaceAll("(?i)" + Pattern.quote(result.rawMatchWord()), "***");
                 if (finalMessage.equals(rawText)) finalMessage = "***";
@@ -100,8 +102,8 @@ public class ViolationHandler implements MessageAnalyzer.SpamChecker {
     public void handleCommandViolation(Plugin plugin, Player player, PunishmentManager pm, NotificationManager nm,
                                        PlayerCommandPreprocessEvent event, String fullCommand, String rawText,
                                        AnalysisResult result, GlobalConfig cfg, boolean auditMode, Logger maliciousLogger) {
-        ViolationRule rule = cfg.rules().get(result.type());
-        if (!rule.enabled()) return;
+        Rule rule = cfg.ruleFor(result.type());
+        if (rule == null || !rule.enabled()) return;
 
         if (auditMode) {
             maliciousLogger.warning(String.format(
@@ -153,7 +155,7 @@ public class ViolationHandler implements MessageAnalyzer.SpamChecker {
     }
 
     private void handlePunishmentAndMessages(Plugin plugin, Player player, PunishmentManager pm,
-                                             ViolationRule rule, ViolationType type, String reasonDetail,
+                                             Rule rule, ViolationType type, String reasonDetail,
                                              String badWord, boolean isBlocked, boolean isCensored,
                                              GlobalConfig cfg) {
         ScheduleManager.get().runAtEntity(player, () -> {
@@ -243,7 +245,7 @@ public class ViolationHandler implements MessageAnalyzer.SpamChecker {
         });
     }
 
-    private void applyPunishment(Plugin plugin, Player player, PunishmentManager pm, ViolationRule rule, String detail, String word, boolean consoleLog) {
+    private void applyPunishment(Plugin plugin, Player player, PunishmentManager pm, Rule rule, String detail, String word, boolean consoleLog) {
         String type = rule.type().toLowerCase(Locale.ROOT).trim();
         switch (type) {
             case "mute" -> pm.mutePlayer(player.getUniqueId(), rule.reason(), rule.duration());

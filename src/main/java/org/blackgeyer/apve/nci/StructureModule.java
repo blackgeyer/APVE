@@ -1,37 +1,67 @@
 package org.blackgeyer.apve.nci;
 
 import java.util.*;
+
 import com.google.re2j.Pattern;
 
 public class StructureModule {
 
     public enum ViolationType {
-        INSULT, FAMILY_INSULT, STAFF_INSULT, ADVERTISEMENT, SOCIAL_MEDIA, ADULT_CONTENT, SPAM, CAPS;
+        INSULT, FAMILY_INSULT, STAFF_INSULT, ADVERTISEMENT, ADULT_CONTENT, SPAM, CAPS, XENOPHOBY, UNICODE;
         private int priority;
         public int getPriority() { return priority; }
         public void setPriority(int priority) { this.priority = priority; }
     }
 
-    public record StoredViolation(ViolationType type, ViolationRule rule, String reasonDetail, String badWord) {}
+    public interface Rule {
+    boolean enabled();
+    boolean punishEnabled();
+    String type();
+    String duration();
+    String reason();
+    boolean block();
+    String blockReason();
+    boolean blockNotify();
+    boolean warnNotify();
+    default boolean censor() { return false; }
+    default String censorReason() { return ""; }
+    default boolean censorNotify() { return false; }
+}
+
+    public record StoredViolation(ViolationType type, Rule rule, String reasonDetail, String badWord) {}
 
     public record SpamEntry(String normalizedText, long timestamp) {}
 
-    public record ViolationRule(
-    boolean enabled, boolean punishEnabled, String type, String duration, 
-    String reason, boolean block, String blockReason, boolean blockNotify, 
-    boolean censor, String censorReason, boolean censorNotify, boolean warnNotify 
-    ) {}
+    public record ViolationRule (
+            boolean enabled, boolean punishEnabled, String type, String duration,
+            String reason, boolean block, String blockReason, boolean blockNotify,
+            boolean censor, String censorReason, boolean censorNotify, boolean warnNotify
+    ) implements Rule {}
+
+    public record UniViolationRule(
+            boolean enabled, boolean punishEnabled, String type, String duration,
+            String reason, boolean block, String blockReason, boolean blockNotify,
+            boolean warnNotify
+    ) implements Rule {}    
+
 
     public record GlobalConfig(
         boolean consoleLog, boolean notifiesEnabled, boolean warnsIsEnabled,
         int warnLimit, String warnMessage, String lastWarnMessage, boolean tempWarns,
-        String warnResetTime, int warnResetCount, Map<ViolationType, ViolationRule> rules
-    ) {}
+        String warnResetTime, int warnResetCount, Map<ViolationType, ViolationRule> rules,
+        Map<ViolationType, UniViolationRule> uniRules
+    ) {
+        public Rule ruleFor(ViolationType type) {
+            Rule rule = rules.get(type);
+            return rule != null ? rule : uniRules.get(type);
+        }
+    }
 
     public record ChatRulesCache(
             double highThreshold, double mediumThreshold, boolean auditMode, Set<String> allowedWords,
-            List<String> insultWords, Set<String> familyWords, Set<String> staffTitles, Set<String> expressiveWords,
-            List<String> adultWords, List<String> socialWords, Pattern domainPattern, Set<String> interceptedCommands,
+            List<String> insultWords, Set<String> familyWords, Set<String> staffTitles, Set<String> identityWords,
+            Set<String> expressiveWords, List<String> adultWords, List<String> xenophobyMeaningWords,
+            Pattern domainPattern, Set<String> interceptedCommands,
             boolean spamModuleEnabled, int spamMaxCount, long spamWindowMs, double spamSimThreshold,
             boolean capsModuleEnabled, int capsMinLength, int capsMinPct, AhoCorasick ahoCorasick,
             Map<ViolationType, List<Pattern>> customPatterns
@@ -43,10 +73,10 @@ public class StructureModule {
     ) {}
 
     public record AnalysisResult(
-            ViolationType type, 
-            String matchedWord, 
-            String reasonDetail, 
-            String rawMatchWord, 
+            ViolationType type,
+            String matchedWord,
+            String reasonDetail,
+            String rawMatchWord,
             String detectedBy
     ) {}
 
