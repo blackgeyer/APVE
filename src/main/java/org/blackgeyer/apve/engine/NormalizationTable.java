@@ -15,10 +15,6 @@ import java.text.Normalizer;
 import java.util.*;
 import java.util.function.UnaryOperator;
 
-/**
- * Immutable, fully compiled normalization table loaded from normalizationTable.json.
- * Parsing and validation live here (single source of truth); FoolProof only maps the issues to ConfigErrors.
- */
 public final class NormalizationTable {
 
     public static final String FILE_NAME = "normalizationTable.json";
@@ -27,10 +23,8 @@ public final class NormalizationTable {
     private static final int MAX_JSON_CHARS = 1_000_000;
     private static final java.util.regex.Pattern VALUE_FORMAT = java.util.regex.Pattern.compile("[a-z0-9 ._-]{0,8}");
 
-    /** severity: 1-3 = entry skipped / degraded, 4 = table unusable (critical). */
     public record Issue(String path, String message, int severity) {}
 
-    /** table == null if at least one severity-4 issue was found. */
     public record ParseResult(NormalizationTable table, List<Issue> issues, List<String> warnings) {}
 
     private record Stage(Map<Integer, String> charMap, boolean useTranslit,
@@ -64,8 +58,6 @@ public final class NormalizationTable {
         this.rude = rude;
         this.despondent = despondent;
     }
-
-    // ------------------------------------------------------------------ normalization
 
     public String smart(String input) { return apply(smart, input); }
     public String rude(String input) { return apply(rude, input); }
@@ -130,10 +122,6 @@ public final class NormalizationTable {
         }
         return result.toString();
     }
-
-    // ------------------------------------------------------------------ loading
-
-    /** Loads the default table packed inside the JAR. */
     public static NormalizationTable loadBundled() {
         try (InputStream in = NormalizationTable.class.getResourceAsStream("/" + FILE_NAME)) {
             if (in == null) throw new IllegalStateException(FILE_NAME + " is missing inside the plugin JAR.");
@@ -200,7 +188,6 @@ public final class NormalizationTable {
             }
         }
 
-        // ---- brothers
         Stage smart = parseStage(root, "smart", issues, warnings);
         Stage rude = parseStage(root, "rude", issues, warnings);
         Stage despondent = parseStage(root, "despondent", issues, warnings);
@@ -214,7 +201,6 @@ public final class NormalizationTable {
         return new ParseResult(hasFatal(issues) ? null : table, issues, warnings);
     }
 
-    /** Sanity self-test: a table that eats ordinary text is considered wrecked. */
     private void probe(List<Issue> issues) {
         Map<String, UnaryOperator<String>> stages = new LinkedHashMap<>();
         stages.put("smart", this::smart);
@@ -243,7 +229,6 @@ public final class NormalizationTable {
         }
     }
 
-    // ------------------------------------------------------------------ parsing helpers
 
     private static Stage parseStage(JsonObject root, String name, List<Issue> issues, List<String> warnings) {
         JsonObject s = section(root, name, "", issues);
