@@ -20,11 +20,11 @@ public class FoolProof {
     public static final String[] LATINIC_KEYS = {
             "insult-words", "family-insult-words", "family-roots",
             "bad-roots", "expressive-words", "ad-words",
-            "allowed-words", "adult-words", "adult-roots", "social", "staff-tituls"
+            "allowed-words", "adult-words", "adult-roots", "staff-tituls", "itendity-tituls", "itendity-roots", "xenophoby-meaning-insult", "xenophoby-meaning-roots"
     };
 
     public static final String[] CATEGORIES = {
-            "insult", "family-insult", "ad-dist", "soc-media-dist", "adult-content", "spam", "caps", "staff-insult"
+            "insult", "family-insult", "ad-dist", "adult-content", "spam", "caps", "staff-insult", "xenophoby", "unicode"
     };
 
     private static final String STRICT_LATIN_PATTERN = "^[a-z]+$";
@@ -36,7 +36,6 @@ public class FoolProof {
         this(config, null);
     }
 
-    /** dataFolder = plugin data folder where normalizationTable.json lives (null = validate the bundled copy). */
     public FoolProof(YamlConfiguration config, File dataFolder) {
         this.config = config;
         this.dataFolder = dataFolder;
