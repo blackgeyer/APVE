@@ -4,7 +4,7 @@
 ![API](https://img.shields.io/badge/Dependency-PacketEvents-orange.svg)
 ![Folia Supported](https://img.shields.io/badge/Folia-Supported-brightgreen.svg)
 
-> **Author / Автор:** blackgeyer | **Version / Версия:** 1.5.0 | **License / Лицензия:** GPLv3  
+> **Author / Автор:** blackgeyer | **Version / Версия:** 1.5.2 | **License / Лицензия:** GPLv3  
 > 📹 **Plugin Showcase / Видео с демонстрацией:** [Watch on YouTube](https://youtu.be/tICOrnjpwYc?si=7kcUQCJTbV0Q8HvM)
 
 > **Documentation**: https://blackgeyer.github.io/APVE/
@@ -32,6 +32,21 @@ APVE: High-performance, fully asynchronous Minecraft chat moderation plugin. Des
   * **Rude Mode:** Aggressively strips all digits and special characters (such as `|`, `?`, etc.) to isolate pure text for core dictionary checks.
   * **Smart Mode:** Intelligent leetspeak and symbol decoding that substitutes characters like `|` or `!` with their intended alphabetic equivalents.
   * **Despondent Mode:** Preserves digits and special characters without transformation, designed specifically to detect patterns like domain names or server addresses (e.g., `someserver2024 xyz`).
+
+- * **Protects against (NOT HARDCODED):**
+* Insults
+* Insulting family/relatives
+* Insulting staff/administration
+* Inciting ethnic hatred/xenophobia
+* Spam
+* Caps
+* Advertising (both servers and social media)
+* Use of crash characters / overly heavy Unicode characters
+
+
+* **NO HARDCODING:** A significant portion of messages, values, and wordlists can be configured in localizations / config files.
+
+
 * **Fully Configurable Normalization Tables:** Nothing in the normalizer is hardcoded. Every transliteration table (Cyrillic, Greek and other alphabets), every leetspeak substitution map and every cleanup pattern (color codes, invisible characters, diacritics, domain handling) lives in a single editable `normalizationTable.json`. It is split into four sections: `father` (shared base cleaning and transliteration) and one section for each mode: `smart`, `rude` and `despondent`. Add your own alphabets, change leetspeak mappings or rewrite the strip patterns without touching the code. The file is validated on every start and reload: a broken entry is skipped with a warning, while critical damage (broken JSON, missing sections, invalid regular expressions, a table that destroys ordinary text) stops the plugin from running with a faulty table.
 * **Offline Punishment Pipeline:** Issues warnings and executes configurable punishment commands automatically. (NOT RELATED TO OFFLINE-MODE, IT ALSO CAN WORK IN ONLINE-MODE!)
 * **Commands interception**: APVE also intercepts and checks the commands like `/whisper` or `/msg`.
@@ -86,7 +101,7 @@ APVE: High-performance, fully asynchronous Minecraft chat moderation plugin. Des
 
 APVE: Высокопроизводительный асинхронный плагин модерации чата. Поддерживает чистоту сервера в автоматическом режиме с нулевой нагрузкой на главный поток сервера. Работает на базе **PacketEvents**, алгоритма **Aho-Corasick**, библиотеки **RE2J** для высокооптимизированных паттернов и интеллектуальной системы **Fuzzy Matching**.
 
-### 🚀 Архитектурные преимущества
+### Архитектурные преимущества
 
 * **Трёхэтапная проверка ($O(N)$ + Fuzzy Fallback + Кастомный RE2J):** Проверка слов не ограничивается строго 100% точным совпадением. Плагин сначала выполняет ультрабыстрый поиск через алгоритм Ахо-Корасик. Если точное совпадение в словаре не найдено, автоматически включается **Fuzzy Matching** (нечёткое сравнение), которое сопоставляет степень схожести слова с паттернами из словаря, отлавливая обходы, опечатки и подмену букв. **Кастомные RE2J паттерны:** Если первые два этапа не смогли обнаружить нарушение, вы всегда можете написать свои кастомные регулярные выражения на базе `re2j`. Благодаря линейной сложности $O(N)$ и встроенной защите от ReDoS-атак, они позволяют точечно отлавливать сложные схемы обхода фильтра без риска для производительности сервера.
 * **Асинхронный перехват Netty:** Фильтрация и сброс запрещённых пакетов происходят на сетевом уровне до их обработки главным потоком сервера.
@@ -95,10 +110,22 @@ APVE: Высокопроизводительный асинхронный пла
 * **Smart Mode:** Интеллектуальное декодирование Leetspeak и символов, заменяющее знаки вроде `|` или `!` на аналогичные по смыслу буквы.
 * **Despondent Mode:** Сохраняет цифры и спецсимволы без изменений. Режим специально предназначен для детекта доменных имён и адресов серверов (например, `someserver2024 xyz`).
 
+* **Защищает от (NOT AN HARDCODE):**
+* Оскорбления
+* Оскорбление семьи/родственников
+* Оскорбление администрации
+* Разжигание межнациональной розни/ксенофобия
+* Спам
+* Капс
+* Реклама как вида серверов так и социальных сетей
+* Употребление краш-символов/чрезмерно тяжёлых Unicode символов
 
+* **НЕТ ХАРДКОДА**: Значительная часть сообщений, значении и словарей могут настраиваться в локализациях / конфигурации. 
 * **Полностью настраиваемые таблицы нормализации:** В нормализаторе нет захардкоженных значений. Все таблицы транслитерации (кириллица, греческий и другие алфавиты), все карты замены leetspeak и все шаблоны очистки (цветовые коды, невидимые символы, диакритика, обработка доменов) лежат в одном редактируемом файле `normalizationTable.json`. Он разделён на четыре секции: `father` (общая базовая очистка и транслитерация) и по одной секции на каждый режим: `smart`, `rude` и `despondent`. Вы можете добавлять свои алфавиты, менять замены leetspeak и переписывать шаблоны вырезания без правки кода. Файл проверяется при каждом запуске и перезагрузке: некорректная запись пропускается с предупреждением, а критическое повреждение (сломанный JSON, отсутствующие секции, невалидные регулярные выражения, таблица, уничтожающая обычный текст) не позволяет плагину работать с неисправной таблицей.
 * **Автоматические оффлайн-наказания:** Автоматический учёт предупреждений и исполнение настраиваемых команд наказаний. (NOT RELATED TO OFFLINE-MODE, IT ALSO CAN WORK IN ONLINE-MODE!)
 * **Перехват команд:** APVE также перехватывает и проверяет личные сообщения и команды коммуникации (например, `/whisper`, `/msg` и другие).
+
+
 
 ### Установка
 1. Поместите плагин **PacketEvents** (Spigot/Paper версию, НЕ Proxy/Bungee/Velocity) в папку `/plugins/`.
