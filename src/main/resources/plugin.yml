@@ -1,5 +1,5 @@
 name: APVE
-version: 1.5.0
+version: 1.5.2
 main: org.blackgeyer.apve.apve
 api-version: "1.20.5"
 authors: [blackgeyer/blackgeier]
@@ -68,14 +68,18 @@ permissions:
     description: APVE will not apply any action to player with this permission if they send messages with adult content.
     default: false
 
-  apve.social.immune:
-    description: APVE will not apply any action to player with this permission if they distribute the social medias.
-    default: false
-
   apve.advertisement.immune:
     description: APVE will not apply any action to player with this permission if they distribute other resources.
     default: false
 
   apve.staff.insult.immune:
     description: APVE will not apply any action to player with this permission if they insult staff.
+    default: false
+
+  apve.xenophoby.immune:
+    description: APVE will not apply any action to player with this permission if they message contains xenophoby
+    default: false
+
+  apve.unicode.immune:
+    description: APVE will not apply any action to player with this permission if they message contains unicode.
     default: false

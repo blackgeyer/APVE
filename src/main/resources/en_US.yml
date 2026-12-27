@@ -21,10 +21,6 @@ ad-dist:
   blocking-reason: "<red>Your message was blocked: Advertising."
   censor-reason: "<red>Your message was censored: Advertising."
 
-soc-media-dist:
-  reason: "Social media advertising."
-  blocking-reason: "<red>Your message was blocked: Social media advertising."
-  censor-reason: "<red>Your message was censored: Social media advertising."
 
 adult-content:
   reason: "Adult content reference."
@@ -44,6 +40,17 @@ caps:
   reason: "Excessive caps usage."
   blocking-reason: "<red>Your message was blocked: Excessive caps usage."
   censor-reason: "<red>Your message was censored: Excessive caps usage."
+
+xenophoby:
+  reason: "Xenophoby."
+  blocking-reason: "<red>Your message was blocked: Xenophoby."
+  censor-reason: "<red>Your message was censored: Xenophoby."
+
+unicode:
+  reason: "Unicode"
+  blocking-reason: "<red>Your message was blocked: Unicode."
+  censor-reason: "<red>Your message was censored: Unicode."
+
 
 command-msg:
   perm-fail: "<red>Access denied."

@@ -20,10 +20,17 @@ texts are reproduced below.
    https://github.com/google/gson
 
 3. RE2/J
-   Copyright (c) 2009 The Go Authors. All rights reserved.
+   Copyright (c) 2009 The Go Authors.
    Used as a linear-time regular expression engine (protection against ReDoS).
    License: BSD 3-Clause License
    https://github.com/google/re2j
+
+4. FoliaLib 
+  By TechnicallyCoded etc.
+  Used to make support with Folia
+  License: MIT
+  
+
 
 
 ========================================================================

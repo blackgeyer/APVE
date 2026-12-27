@@ -39,12 +39,14 @@ punishments:
 priority:
   caps: 1
   spam: 2
+  unicode: 5
   insult: 3
   adult-content: 4
-  family-insult: 5
-  staff-insult: 6
-  soc-media-dist: 7
-  ad-dist: 8
+  family-insult: 6
+  staff-insult: 7
+  xenophoby: 8
+  ad-dist: 9
+
 
 # If true, the plugin will not apply any warn/censor/blocking etc. to the violators. Plugin will only log every violate.
 # This mode is incompatible with punishments and warns. Consequently, if you enable this mode with another auctions, A.P.V.E's work will aborted.
@@ -114,20 +116,6 @@ ad-dist:
   censor: false
   censor-notify: false
 
-soc-media-dist:
-  re2j-patterns:
-  #   -
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 180m
-  type: ban
-
-  warn-notify: false
-  blocking: true
-  block-notify: true
-  censor: false
-  censor-notify: false
-
 adult-content:
   re2j-patterns:
   #    -
@@ -182,6 +170,32 @@ caps:
   block-notify: true
   censor: false
   censor-notify: false
+
+xenophoby:
+  re2j-patterns:
+  #   -
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute
+  duration: 24h
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+unicode:
+  re2j-patterns:
+    - '[^\x20-\x7E\x{00C0}-\x{024F}\x{0400}-\x{04FF}\x{2010}-\x{2027}\x{2030}-\x{203E}\x{2041}-\x{205E}]'
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute 
+  duration: 6h
+
+  warn-notify: false
+  blocking: true
+  block-notify: true
 
 intercepted-commands:
   - msg
@@ -305,7 +319,6 @@ insult-words:
   - paskuda
   - sirota
   - bezmamysh
-  - vyblyadok
   - ebut
   - ebatb
   - ebat
@@ -334,10 +347,10 @@ insult-words:
   - fag
   - bastard
   - bitch
-  - asshole
+  - ashole
   - dickhead
   - retard
-  - dumbass
+  - dumbas
   - idiot
   - wanker
   - twat
@@ -347,6 +360,8 @@ insult-words:
   - imbecile
   - scumbag
   - douchebag
+  - ebany
+  - trahatbsya
 
 # 1.1. Family pronouns
 family-insult-words:
@@ -391,7 +406,6 @@ family-insult-words:
   - brata
   - brat
   - papasha
-  - motherfucker
   - milf
   - mother
   - mom
@@ -399,6 +413,7 @@ family-insult-words:
   - father
   - dad
   - parents
+  - otec
 
 family-roots:
   - roditel
@@ -428,7 +443,7 @@ bad-roots:
   - bastard
   - whore
   - slut
-  - faggot
+  - fagot
 
 expressive-words:
   - pizda
@@ -443,25 +458,11 @@ expressive-words:
 # 4. Ads and links
 # You can find them in "ad-words.yml"
 
-# 5. Social networks. If an social word appears in a message alongside domain, APVE will detect it as SOCIAL-DISTRIBUTION
-social:
-  - discord
-  - telegram
-  - tg
-  - youtu
-  - youtube
-  - max
-  - oneme
-  - rutube
-  - ttv
-  - twitch
-  - telegra
-  - twitter
-  - tiktok
-  - instagram
-  - instagr
-
 allowed-words:
+  - hack
+  - hacker
+  - black
+  - white
   - zdarova
   - zdorov
   - zdorova
@@ -587,6 +588,28 @@ allowed-words:
   - sosiska
   - sosiski
   - victim
+  - nigeria
+  - nigerian
+  - night
+  - nega
+  - negativ
+  - transport
+  - translate
+  - transfer
+  - montenegro
+  - hohot
+  - churos
+  - pakistan
+  - spice
+  - spicy
+  - chunk
+  - think
+  - daunload
+  - zdravstvuyte
+  - rublb
+  - opazdyvatb
+  - pedalb
+  - vikipediya
 
 adult-words:
   - gashish
@@ -605,9 +628,8 @@ adult-words:
   - narkotik
   - psylocybin
   - marki
-  - weed
   - marijuana
-  - cannabis
+  - canabis
   - hashish
   - ganja
   - cocaine
@@ -657,6 +679,10 @@ adult-words:
   - intim
   - pedophile
   - mefedron
+  - psilocibin
+  - erekciya
+  - hentay
+  - metamfetamin
 
 adult-roots:
   - kokain
@@ -675,6 +701,8 @@ adult-roots:
   - handjob
   - cumshot
   - gangbang
+  - kristalmet
+  - metamfet
 
 # Staff tituls. Needs to detect staff insult. If an insult word appears in a message alongside any staff title, APVE will detect it as staff insult.
 staff-tituls:
@@ -684,10 +712,357 @@ staff-tituls:
   - vladelec
   - kurator
   - curator
-  - staff
+  - staf
   - moderator
   - moder
   - owner
+  - sozdatelb
+
+# Identity tituls & roots. Neutral names: NOT punishable alone, only together with an insult.
+itendity-tituls:
+  - gay
+  - gey
+  - gei
+  - lesbi
+  - lesbian
+  - lesbiyanka
+  - lesbiyanki
+  - lesbukha
+  - homosexual
+  - gomoseksual
+  - gomoseksualist
+  - gomoch
+  - gamasek
+  - biseksual
+  - biseksualizm
+  - biseksualka
+  - panseksual
+  - panseksualizm
+  - trans
+  - transgen
+  - transgender
+  - transeksual
+  - transvestit
+  - transik
+  - nebinarny
+  - nonbinary
+  - aseksual
+  - aseksualizm
+  - lgbt
+  - ruskiy
+  - ruskie
+  - ruskaya
+  - rosiyanin
+  - rusian
+  - ukrainec
+  - ukraincy
+  - ukrainka
+  - ukrainian
+  - belorus
+  - belarusian
+  - polyak
+  - polish
+  - nemec
+  - nemcy
+  - german
+  - francuz
+  - french
+  - anglichanin
+  - british
+  - english
+  - amerikanec
+  - american
+  - italyanec
+  - italian
+  - ispanec
+  - spanish
+  - portuguese
+  - grek
+  - turok
+  - turki
+  - turkish
+  - kurd
+  - armyanin
+  - armyane
+  - armenian
+  - azerbaydjanec
+  - azeri
+  - gruzin
+  - gruziny
+  - georgian
+  - chechenec
+  - chechency
+  - chechen
+  - dagestanec
+  - ingush
+  - osetin
+  - tatarin
+  - tatary
+  - tatar
+  - bashkir
+  - chuvash
+  - mordvin
+  - udmurt
+  - yakut
+  - buryat
+  - kalmyk
+  - kazah
+  - kazahi
+  - kazakh
+  - uzbek
+  - uzbeki
+  - tadjik
+  - tadjiki
+  - tajik
+  - kirgiz
+  - kyrgyz
+  - turkmen
+  - moldavanin
+  - moldovan
+  - rumyn
+  - romanian
+  - bolgarin
+  - bulgarian
+  - serb
+  - serbian
+  - horvat
+  - croat
+  - bosniec
+  - bosnian
+  - albanec
+  - albanian
+  - chehi
+  - czech
+  - slovak
+  - vengr
+  - hungarian
+  - litovec
+  - lithuanian
+  - latysh
+  - latvian
+  - estonec
+  - estonian
+  - fin
+  - shved
+  - swedish
+  - norvejec
+  - norwegian
+  - datchanin
+  - danish
+  - golandec
+  - dutch
+  - irlandec
+  - irish
+  - shotlandec
+  - scotish
+  - evrey
+  - evrei
+  - evreyka
+  - jewish
+  - izrailtyanin
+  - israeli
+  - arab
+  - arabs
+  - palestinec
+  - palestinian
+  - iranec
+  - pers
+  - iranian
+  - irakec
+  - iraqi
+  - siriec
+  - syrian
+  - afganec
+  - afghan
+  - pakistanec
+  - pakistani
+  - indus
+  - indiec
+  - indian
+  - bengalec
+  - bangladeshi
+  - kitaec
+  - kitaycy
+  - chinese
+  - yaponec
+  - japanese
+  - korec
+  - korean
+  - vyetnamec
+  - vietnamese
+  - taiec
+  - thai
+  - filipinec
+  - filipino
+  - indoneziec
+  - indonesian
+  - mongol
+  - afrikanec
+  - african
+  - egiptyanin
+  - egyptian
+  - nigeriec
+  - meksikanec
+  - mexican
+  - brazilec
+  - brazilian
+  - argentinec
+  - argentinian
+  - kubinec
+  - cuban
+  - kanadec
+  - canadian
+  - avstraliec
+  - australian
+  - cygan
+  - cygane
+  - romani
+  - slavyanin
+  - slavic
+  - aziat
+  - asian
+  - evropec
+  - european
+  - latinos
+  - latino
+  - hispanic
+  - kavkazec
+  - caucasian
+  - chernokojiy
+  - temnokojiy
+  - musulmanin
+  - muslim
+  - islam
+  - hristianin
+  - christian
+  - pravoslavny
+  - katolik
+  - catholic
+  - protestant
+  - iudey
+  - budist
+  - budhist
+  - induist
+  - hindu
+  - sikh
+  - ateist
+  - atheist
+  - migrant
+  - imigrant
+  - bejenec
+  - refuge
+  - invalid
+
+itendity-roots:
+  - lesbian
+  - lesbi
+  - nonbinar
+  - asexual
+  - bisex
+  - gomosex
+  - gomosexual
+
+# Direct xenophobic words and roots (punishable alone).
+xenophoby-meaning-insult:
+  - churka
+  - churki
+  - hohol
+  - hohli
+  - hohly
+  - hohlina
+  - hohlushka
+  - kacap
+  - kacapy
+  - moskal
+  - moskali
+  - svinorus
+  - svinorusy
+  - chernojopiy
+  - chernozady
+  - chernomazy
+  - uzkoglazy
+  - kosoglazy
+  - jidy
+  - jidovskiy
+  - jidyara
+  - jidovka
+  - armyashka
+  - gruzinosh
+  - cyganyo
+  - negr
+  - negry
+  - negroid
+  - negritos
+  - negritosy
+  - negritoska
+  - negritenok
+  - negrityanka
+  - negrityan
+  - negryanka
+  - niga
+  - niger
+  - nigers
+  - nigas
+  - nigah
+  - nigor
+  - niba
+  - sandniger
+  - kikes
+  - chingchong
+  - raghead
+  - towelhead
+  - cameljockey
+  - goatfucker
+  - wetback
+  - porchmonkey
+  - jigabo
+  - pickaniny
+  - redskin
+  - polack
+  - gypo
+  - pikey
+  - ziperhead
+  - slanteye
+  - curymuncher
+  - stretshiter
+  - pidor
+  - pidoras
+  - pidrila
+  - gomik
+  - gomosek
+  - gomyara
+  - fagot
+  - trany
+  - chernozhopy
+  - zhidy
+  - zhidovskiy
+  - zhidyara
+  - zhidovka
+  - cyganbe
+
+xenophoby-meaning-roots:
+  - niga
+  - niger
+  - negrit
+  - churk
+  - hohl
+  - kacap
+  - moskal
+  - svinorus
+  - uzkoglaz
+  - chernojop
+  - chernomaz
+  - jidov
+  - chingchong
+  - raghead
+  - towelhead
+  - wetback
+  - porchmonk
+  - jigabo
+  - ziperhead
+  - slanteye
+  - chernozhop
+  - zhidov
 
 command-msg:
   check:
