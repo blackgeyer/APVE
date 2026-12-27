@@ -33,7 +33,7 @@ APVE: High-performance, fully asynchronous Minecraft chat moderation plugin. Des
   * **Smart Mode:** Intelligent leetspeak and symbol decoding that substitutes characters like `|` or `!` with their intended alphabetic equivalents.
   * **Despondent Mode:** Preserves digits and special characters without transformation, designed specifically to detect patterns like domain names or server addresses (e.g., `someserver2024 xyz`).
 
-- * **Protects against (NOT HARDCODED):**
+* **Protects against (NOT HARDCODED):**
 * Insults
 * Insulting family/relatives
 * Insulting staff/administration
