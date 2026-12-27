@@ -53,7 +53,6 @@ public class apve extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
-        getLogger().info("Reloading configuration...");
         saveDefaultConfig();
         saveDefaultAdWords();
         saveDefaultNormalizationTable();
