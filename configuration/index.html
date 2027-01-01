@@ -333,89 +333,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dictionaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dictionaries
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dictionaries">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#family" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Family
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#expressive-words" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Expressive Words
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#advertisement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Advertisement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#social-distribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Social distribution
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#allowed-words" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Allowed words
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#staff-insults" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Staff insults
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#punishments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -676,6 +593,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/blackgeyer/APVE/releases/latest/download/apve.jar" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DOWNLOAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -710,89 +654,6 @@
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dictionaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dictionaries
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dictionaries">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#family" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Family
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#expressive-words" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Expressive Words
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#advertisement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Advertisement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#social-distribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Social distribution
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#allowed-words" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Allowed words
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#staff-insults" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Staff insults
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -987,7 +848,7 @@
 
 <h1 id="configuration">Configuration</h1>
 <p>After running <strong>APVE</strong> for the first time, a default configuration will be generated in the <code>plugins/APVE</code> directory, and APVE will <strong>apply the messages localization</strong> according to your system's current localization.</p>
-<p><strong>APVE</strong> will apply the correct syntax of the punishment command in the configuration <strong>if</strong> you have installed LibertyBans, AdvancedBans or LiteBans. Otherwise, you need to write the syntax manually based on your installed punishment plugin.</p>
+<p><strong>APVE</strong> will apply the correct syntax of the punishment command in the configuration <strong>if</strong> you have installed LibertyBans, AdvancedBans or LiteBans. Otherwise, you need to write the syntax manually based on your installed punishment plugin. Not configuring <code>config.yml</code> properly can cause false punishments, false message blockings, or errors if the punishment command syntax does not match your punishment plugin.</p>
 <h3 id="thresholds-and-language">Thresholds and language</h3>
 <p>Word similarity thresholds relative to any prohibited word.
 If a word's similarity does not exceed any threshold below, APVE will pass it.
@@ -995,116 +856,31 @@ If a word's similarity equals or exceeds the medium threshold, APVE marks the wo
 If a word's similarity equals or exceeds the high threshold, APVE marks the word as MALICIOUS.
 Some benign words may be similar to malicious ones. Consequently, a high threshold between <code>0.75</code> and <code>0.80</code> is strongly recommended to avoid false positives while still catching potentially malicious words.
 A medium threshold between <code>0.55</code> and <code>0.60</code> is strongly recommended to avoid passing specific or typo-entered malicious words.</p>
-<p><code>Language</code> is responsible for APVE's messages localization. Available values: <code>ru</code>, <code>en</code> and <code>auto</code>.
+<p><code>language</code> is responsible for APVE's messages localization (localizations can also be customized). Available values: <code>ru</code>, <code>en</code> (or <code>us</code> in default config) and <code>auto</code>.
 If <code>auto</code>, APVE will apply messages localization according to your system's current localization.
 APVE will apply <code>en_US.yml</code> localization if your system's localization does not match any of the available localizations.</p>
 <pre><code class="language-yaml">language: auto
 
 thresholds:
-  high: 0.78 
-  medium: 0.57 
-</code></pre>
-<h2 id="dictionaries">Dictionaries</h2>
-<p>Before writing words to the dictionaries, ensure you meet the following prerequisites:
-It should be written only using transliteration and the Latin alphabet (example: <code>мразь</code> ——&gt; <code>mrazb</code>), without any symbols, numbers or spaces, in lowercase and phrased accounting for the normalizer's work.
-Beware of adding slang and short words to the dictionaries, as this may cause false positives.
-You can see information about normalizer work below.</p>
-<pre><code class="language-yaml">insult-words:
-- eblan
-- mrazb
-- dolboeb
-# ...
-</code></pre>
-<h3 id="family">Family</h3>
-<p>Family pronouns. If APVE detects a message that contains a family pronoun alongside an insult word, it will detect it as FAMILY_INSULT.</p>
-<pre><code class="language-yaml">family-insult-words:
-- father
-- mother
-- matb
-# ...
-</code></pre>
-<p>If APVE detects a word that has any of the inappropriate roots below, it detects it as a violation corresponding to the root's context.</p>
-<pre><code class="language-yaml">family-roots:
-- roditel
-- opek
-- mother
-# ...
-</code></pre>
-<pre><code class="language-yaml">bad-roots:
-- eblan
-- dolboeb
-- huesos
-# ...
-</code></pre>
-<h3 id="expressive-words">Expressive Words</h3>
-<p>Responsible for allowing players to express their emotions with the words below.
-If a word's similarity is higher than any threshold but it is <strong>identical to an expressive word</strong>, APVE will pass it.</p>
-<pre><code class="language-yaml">expressive-words:
-- pizda
-- pizdec
-- blyatb
-# ...
-</code></pre>
-<h3 id="advertisement">Advertisement</h3>
-<p>APVE detects a message as advertisement if it has <strong>any ad-words</strong> below alongside a domain.
-You should write only the <strong>advertising resource</strong>, not the IP. (Example: <code>2b2t</code> instead of <code>2b2t.org</code>.)
-Words to ad-words can be written with numbers.</p>
-<pre><code class="language-yaml">ad-words:
-- 10b10t
-- 123c
-- 1f2d
-# ...
-</code></pre>
-<h3 id="social-distribution">Social distribution</h3>
-<p>APVE will detect a message as SOCIAL_DIST if it has a social word alongside a domain.
-You should write social words the same way as ad words — no IP, only the advertising resource.</p>
-<pre><code class="language-yaml">social:
-- discord
-- telegram
-- tg
-# ...
-</code></pre>
-<h3 id="allowed-words">Allowed words</h3>
-<p>Responsible for avoiding false positives if a benign word has an inappropriate root or resembles a prohibited word.
-APVE will pass a word if it is identical to any of the <code>allowed-words</code>.</p>
-<pre><code class="language-yaml">allowed-words:
-- corn
-- mazb
-- scunthorpe
-# ...
-</code></pre>
-<pre><code class="language-yaml">adult-words:
-- pornhub
-- anasha
-- methemfethamin
-# ...
-</code></pre>
-<pre><code class="language-yaml">adult-roots:
-- porn
-- geroin
-- intim
-# ...
-</code></pre>
-<h3 id="staff-insults">Staff insults</h3>
-<p>APVE will detect a message as STAFF_INSULT if it contains a staff title alongside any insult word.</p>
-<pre><code class="language-yaml">staff-tituls:
-- admin
-- helper
-- sozdatel
-# ...
+  high: 0.78
+  medium: 0.57
+
 </code></pre>
 <h2 id="punishments">Punishments</h2>
 <p>All parameters responsible for applying actions (punishments) to violators.</p>
 <h3 id="action-command-syntax">Action command syntax</h3>
 <p>Commands that are dispatched according to the selected action in violation blocks. Must be <strong>configured</strong> for your <strong>punishment plugin's command syntax</strong>.</p>
-<p>The command's arguments <strong>must be in the following order</strong>:
-* <code>"command" %player% %duration% %reason%</code></p>
+<p>The command's arguments <strong>must be in the following order</strong>:</p>
+<ul>
+<li><code>"command" %player% %duration% %reason%</code> (with <code>%ip%</code> for <code>banip-command</code>).</li>
+</ul>
 <p>Otherwise, the plugin <strong>will not</strong> apply the action correctly.</p>
 <pre><code class="language-yaml">punishments:
   mute-command: mute %player% %duration% %reason%
   ban-command: ban %player% %duration% %reason%
   banip-command: banip %ip% %duration% %reason%
   kick-command: kick %player% %reason%
+
 </code></pre>
 <h3 id="other">Other</h3>
 <p>If <code>punishments-is-enabled</code> is false, <strong>APVE will not</strong> apply any action to the violator, regardless of warnings etc.</p>
@@ -1119,6 +895,7 @@ perm-keywords:
 - infinity
 - inf
 - '-1'
+
 </code></pre>
 <p>Responsible for setting violation severity levels.
 The larger the integer, the more severe the violation. Based on this, APVE will punish the violator for <strong>the most severe</strong> of all committed violations.</p>
@@ -1127,113 +904,165 @@ The larger the integer, the more severe the violation. Based on this, APVE will 
   spam: 2
   insult: 3
   adult-content: 4
-  family-insult: 5
-  staff-insult: 6
-  soc-media-dist: 7
-  ad-dist: 8
+  unicode: 5
+  family-insult: 6
+  staff-insult: 7
+  xenophoby: 8
+  ad-dist: 9
+
 </code></pre>
 <h2 id="notifying-parameters">Notifying parameters</h2>
 <p>If true, the plugin will not apply any action or warn to the violators. The plugin will only log every violation.
 This mode <strong>is incompatible with punishments and warns</strong>. Consequently, if you enable this mode alongside other actions, APVE's work <strong>will be aborted or limited</strong>.</p>
 <pre><code class="language-yaml">audit-mode: false
+
 </code></pre>
 <p>If false, APVE will not send messages about player violations to the console.</p>
-<pre><code class="language-yaml">console-log: false
+<pre><code class="language-yaml">console-log: true
+
 </code></pre>
 <p>If true, APVE will send notifications about violations in-game to players who have the <code>apve.violation.notify</code> permission.</p>
-<pre><code class="language-yaml">notifies: true
+<pre><code class="language-yaml">notifies: false
+
 </code></pre>
 <h2 id="action-blocks">Action blocks</h2>
 <p>Each violation type has its own configuration block. The common parameters are:</p>
 <ul>
-<li><code>is-enabled</code> — whether this violation type is detected at all.</li>
-<li><code>punishment-is-enabled</code> — whether to apply a punishment upon violation. Requires <code>punishments-is-enabled: true</code> in the <code>punishments</code> block.</li>
-<li><code>duration</code> — punishment duration. Supports time units: <code>s</code> (seconds), <code>m</code> (minutes), <code>h</code> (hours), <code>d</code> (days).</li>
-<li><code>type</code> — punishment type: <code>mute</code>, <code>ban</code>, <code>banip</code> or <code>kick</code>.</li>
-<li><code>blocking</code> — if true, APVE will block the violating message from being delivered to chat.</li>
-<li><code>block-notify</code> — if true, APVE will send a "blocking-reason" message to a violator.</li>
-<li><code>censor</code> — if true, APVE will replace the violating word with asterisks (***) instead of blocking the entire message. <strong>Not applicable when <code>blocking</code> is true.</strong></li>
-<li><code>censor-notify</code> — if true, APVE will send a "censor-reason" message to a violator.</li>
+<li><code>is-enabled</code> — whether this violation type is detected at all</li>
+<li><code>punishment-is-enabled</code> — whether to apply a punishment upon violation (requires <code>punishments-is-enabled: true</code> in the <code>punishments</code> block)</li>
+<li><code>duration</code> — punishment duration; supports time units: <code>s</code> (seconds), <code>m</code> (minutes), <code>h</code> (hours), <code>d</code> (days)</li>
+<li><code>type</code> — punishment type: <code>mute</code>, <code>ban</code>, <code>banip</code> or <code>kick</code></li>
+<li><code>blocking</code> — if true, APVE will block the violating message from being delivered to chat</li>
+<li><code>block-notify</code> — if true, APVE will send a "blocking-reason" message to a violator</li>
+<li><code>censor</code> — if true, APVE will replace the violating word with asterisks (<strong><em>) instead of blocking the entire message (</em>*not applicable when <code>blocking</code> is true</strong>)</li>
+<li><code>censor-notify</code> — if true, APVE will send a "censor-reason" message to a violator</li>
+<li><code>warn-notify</code> — if false, APVE will not send a warning message to the violator (punishment is applied when the player exceeds the warn limit)</li>
 </ul>
 <h2 id="re2j-patterns">RE2J Patterns</h2>
 <ul>
 <li><code>re2j-patterns:</code> —
-Each validation block has its own RE2J pattern list; these are initially empty, but you can always add your own custom patterns to them. If a pattern matches a sentence, the word is flagged as a violation, depending on which violation block the pattern is located in. Since the word is checked for RE2J pattern matches AFTER it has been normalized, the pattern should NOT check the word for transliterated or English words. “Why RE2J and not java.util.regex?” you might ask. The answer is simple: java.util.regex is simply not optimized and creates a host of ReDoS vulnerabilities, whereas RE2J operates at blazing speeds, bypassing any ReDoS threats. However, this solution also has limitations, such as the lack of lookahead/lookbehind and other complex features; nevertheless, for this use case [checking if a word matches a pattern], this is not critical. Standard java.util.regex patterns are only sometimes compatible with RE2J, so be sure to validate the pattern before writing it to the configuration. Also, make sure to write patterns in such a way that the YAML parser does not serialize them to Base64; this is a common issue that breaks the pattern system in APVE.</li>
+Each validation block has its own RE2J pattern list (written using Latin characters only in blocks such as <code>insult</code>); these are mostly empty by default (except <code>unicode</code>, which includes a non-standard character pattern), but you can always add your own custom patterns to them. If a pattern matches a sentence, the word is flagged as a violation, depending on which violation block the pattern is located in. Since the word is checked for RE2J pattern matches AFTER it has been normalized, the pattern should NOT check the word for transliterated or English words. “Why RE2J and not java.util.regex?” you might ask. The answer is simple: java.util.regex is simply not optimized and creates a host of ReDoS vulnerabilities, whereas RE2J operates at blazing speeds, bypassing any ReDoS threats. However, this solution also has limitations, such as the lack of lookahead/lookbehind and other complex features; nevertheless, for this use case [checking if a word matches a pattern], this is not critical. Standard java.util.regex patterns are only sometimes compatible with RE2J, so be sure to validate the pattern before writing it to the configuration. Also, make sure to write patterns in such a way that the YAML parser does not serialize them to Base64; this is a common issue that breaks the pattern system in APVE.</li>
 </ul>
 <h3 id="warn-block">Warn block</h3>
 <p>Controls the warning system. Warns are issued to the violator before a punishment is applied, if <code>warns-is-enabled</code> is true.</p>
 <ul>
-<li><code>warn-limit</code> — the number of warns after which the punishment is applied.</li>
-<li><code>warn-limit-is-enabled</code> — whether to apply a punishment upon reaching the warn limit. (useless)</li>
-<li><code>temporary-warns</code> — if true, warns expire after the period defined by <code>warn-reset-time</code>.</li>
-<li><code>warn-reset-time</code> — time after which warns are reset (e.g. <code>1h</code>).</li>
-<li><code>warn_reset_count</code> — number of warns removed when the reset timer expires.</li>
-<li><code>warns-is-enabled</code> — whether the warn system is enabled at all.</li>
+<li><code>warn-limit</code> — the number of warns before/after which the punishment is applied (per the default config note, APVE applies an action when a player exceeds the warn limit)</li>
+<li><code>warn-limit-is-enabled</code> — whether to apply a punishment upon reaching/exceeding the warn limit</li>
+<li><code>temporary-warns</code> — if true, warns expire after the period defined by <code>warn-reset-time</code></li>
+<li><code>warn-reset-time</code> — time after which warns are reset (e.g. <code>1h</code>)</li>
+<li><code>warn-reset-count</code> (<code>warn_reset_count</code> in the earlier doc) — number of warns removed when the reset timer expires</li>
+<li><code>warn-notify</code> — whether to notify about warnings</li>
+<li><code>warns-is-enabled</code> — whether the warn system is enabled at all</li>
 </ul>
 <pre><code class="language-yaml">warns:
-  warn-limit: 2
+  warns-is-enabled: true
   warn-limit-is-enabled: true
+  warn-limit: 2
 
   temporary-warns: true
   warn-reset-time: 1h
-  warn_reset_count: 2
-  warns-is-enabled: true
+  warn-reset-count: 2
+  warn-notify: true
+
 </code></pre>
 <h3 id="violation-blocks">Violation blocks</h3>
 <pre><code class="language-yaml">insult:
+  re2j-patterns: []
   is-enabled: true
   punishment-is-enabled: true
   duration: 30m
   type: mute
+  warn-notify: false
   blocking: true
+  block-notify: true
   censor: false
+  censor-notify: false
+
 </code></pre>
 <pre><code class="language-yaml">family-insult:
+  re2j-patterns: []
   is-enabled: true
   punishment-is-enabled: true
   duration: 8h
   type: mute
+  warn-notify: false
   blocking: true
+  block-notify: true
   censor: false
+  censor-notify: false
+
 </code></pre>
 <pre><code class="language-yaml">ad-dist:
+  re2j-patterns: []
   is-enabled: true
   punishment-is-enabled: true
   duration: 30d
   type: banip
+  warn-notify: false
   blocking: true
+  block-notify: true
   censor: false
-</code></pre>
-<pre><code class="language-yaml">soc-media-dist:
-  is-enabled: true
-  punishment-is-enabled: true
-  duration: 180m
-  type: ban
-  blocking: true
-  censor: false
+  censor-notify: false
+
 </code></pre>
 <pre><code class="language-yaml">adult-content:
+  re2j-patterns: []
   is-enabled: true
   punishment-is-enabled: true
   type: mute
   duration: 8h
+  warn-notify: false
   blocking: true
+  block-notify: true
   censor: false
+  censor-notify: false
+
 </code></pre>
 <pre><code class="language-yaml">staff-insult:
+  re2j-patterns: []
   is-enabled: true
   punishment-is-enabled: true
   type: mute
   duration: 12h
+  warn-notify: false
   blocking: true
+  block-notify: true
   censor: false
+  censor-notify: false
+
+</code></pre>
+<pre><code class="language-yaml">xenophoby:
+  re2j-patterns: []
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute
+  duration: 24h
+  warn-notify: false
+  blocking: true
+  block-notify: true
+  censor: false
+  censor-notify: false
+
+</code></pre>
+<pre><code class="language-yaml">unicode:
+  re2j-patterns:
+    - '[^\x20-\x7E\x{00C0}-\x{024F}\x{0400}-\x{04FF}\x{2010}-\x{2027}\x{2030}-\x{203E}\x{2041}-\x{205E}]'
+  is-enabled: true
+  punishment-is-enabled: true
+  type: mute
+  duration: 6h
+  warn-notify: false
+  blocking: true
+  block-notify: true
+
 </code></pre>
 <h3 id="spam-block">Spam block</h3>
 <p>The <code>spam</code> block has additional parameters:</p>
 <ul>
-<li><code>max-similar-messages</code> — maximum number of similar messages a player can send within a time window before the violation is triggered.</li>
-<li><code>time-window-seconds</code> — the time window in seconds during which similar messages are counted.</li>
-<li><code>similarity-threshold</code> — minimum similarity ratio for two messages to be considered duplicates. Range: <code>0.0</code>–<code>1.0</code>.</li>
+<li><code>max-similar-messages</code> — maximum number of similar messages a player can send within a time window before the violation is triggered</li>
+<li><code>time-window-seconds</code> — the time window in seconds during which similar messages are counted</li>
+<li><code>similarity-threshold</code> — minimum similarity ratio for two messages to be considered duplicates; range: <code>0.0</code>–<code>1.0</code></li>
+<li><code>warn-notify</code> — whether to send a warning notification</li>
 </ul>
 <pre><code class="language-yaml">spam:
   is-enabled: true
@@ -1243,13 +1072,17 @@ Each validation block has its own RE2J pattern list; these are initially empty, 
   similarity-threshold: 0.9
   type: mute
   duration: 20m
+  warn-notify: false
   blocking: false
+  block-notify: true
+
 </code></pre>
 <h3 id="caps-block">Caps block</h3>
 <p>The <code>caps</code> block has additional parameters:</p>
 <ul>
-<li><code>min-message-length</code> — minimum message length in characters required for the caps check to apply. Shorter messages are ignored.</li>
-<li><code>min-caps-percentage</code> — minimum percentage of uppercase characters required to trigger the violation.</li>
+<li><code>min-message-length</code> — minimum message length in characters required for the caps check to apply; shorter messages are ignored</li>
+<li><code>min-caps-percentage</code> — minimum percentage of uppercase characters required to trigger the violation</li>
+<li><code>warn-notify</code> — whether to send a warning notification</li>
 </ul>
 <pre><code class="language-yaml">caps:
   is-enabled: true
@@ -1258,32 +1091,38 @@ Each validation block has its own RE2J pattern list; these are initially empty, 
   min-caps-percentage: 70
   type: mute
   duration: 15m
+  warn-notify: false
   blocking: false
+  block-notify: true
   censor: false
+  censor-notify: false
+
 </code></pre>
 <h3 id="intercepted-commands">Intercepted commands</h3>
-<p>A list of commands whose arguments will be scanned for violations the same way as regular chat messages. Useful for covering private messaging commands so violations are not bypassed via <code>/msg</code> or similar.</p>
+<p>A list of commands whose arguments will be scanned for violations the same way as regular chat messages. Useful for covering private messaging commands so violations are not bypassed via <code>/msg</code>, <code>/w</code>, <code>/tell</code>, or similar commands.</p>
 <pre><code class="language-yaml">intercepted-commands:
 - msg
 - w
 - tell
 # ...
+
 </code></pre>
 <h3 id="blocked-domains">Blocked domains</h3>
-<p>A list of domain suffixes that APVE looks for when detecting advertisement and social distribution violations. Due to the text normalization process, domains like <code>.gg</code> must be written with a single character (e.g. <code>g</code>, not <code>gg</code>). Write all domains without dots.</p>
+<p>A list of domain suffixes and server/host names that APVE looks for when detecting advertisement and social distribution violations. Due to the text normalization process, domains like <code>.gg</code> must be written with a single character (e.g. <code>g</code>, not <code>gg</code>). Write all domains without dots.</p>
 <pre><code class="language-yaml">blocked-domains:
 - ru
 - com
 - net
 # ...
+
 </code></pre>
 <h2 id="command-parameters">Command parameters</h2>
 <h3 id="apve-check">/apve check</h3>
 <p>The <code>command-msg.check</code> block configures the colors used in the output of the <code>/apve check</code> command, which displays the analysis result for a given player message.</p>
 <ul>
-<li><code>malicious</code> — color code applied to words classified as MALICIOUS.</li>
-<li><code>suspicious</code> — color code applied to words classified as SUSPICIOUS.</li>
-<li><code>none</code> — color code applied to words that passed the check with no flags.</li>
+<li><code>malicious</code> — color code applied to words classified as MALICIOUS</li>
+<li><code>suspicious</code> — color code applied to words classified as SUSPICIOUS</li>
+<li><code>none</code> — color code applied to words that passed the check with no flags</li>
 </ul>
 <pre><code class="language-yaml">command-msg:
   check:
@@ -1291,7 +1130,136 @@ Each validation block has its own RE2J pattern list; these are initially empty, 
       malicious: '&amp;c'
       suspicious: '&amp;e'
       none: '&amp;a'
+
 </code></pre>
+<h1 id="dictionaries">Dictionaries</h1>
+<p>Before writing words to the dictionaries, ensure you meet the following prerequisites:
+It should be written only using transliteration and the Latin alphabet (example: <code>мразь</code> ——&gt; <code>mrazb</code>, <code>шлюха</code> ——&gt; <code>shlyuha</code>), without any symbols, numbers or spaces, in lowercase and phrased accounting for the normalizer's work (which converts Cyrillic characters to Latin).
+Beware of adding slang and short words to the dictionaries, as this may cause false positives.
+You can see information about normalizer work below.</p>
+<pre><code class="language-yaml">insult-words:
+- eblan
+- mrazb
+- dolboeb
+# ...
+
+</code></pre>
+<h3 id="family">Family</h3>
+<p>Family pronouns. If APVE detects a message that contains a family pronoun alongside an insult word, it will detect it as FAMILY_INSULT.</p>
+<pre><code class="language-yaml">family-insult-words:
+- father
+- mother
+- matb
+# ...
+
+</code></pre>
+<p>If APVE detects a word that has any of the inappropriate roots below, it detects it as a violation corresponding to the root's context.</p>
+<pre><code class="language-yaml">family-roots:
+- roditel
+- opek
+- mother
+# ...
+
+</code></pre>
+<pre><code class="language-yaml">bad-roots:
+- eblan
+- dolboeb
+- huesos
+# ...
+
+</code></pre>
+<h3 id="expressive-words">Expressive Words</h3>
+<p>Responsible for allowing players to express their emotions with the words below.
+If a word's similarity is higher than any threshold but it is <strong>identical to an expressive word</strong>, APVE will pass it.</p>
+<pre><code class="language-yaml">expressive-words:
+- pizda
+- pizdec
+- blyatb
+# ...
+
+</code></pre>
+<h3 id="advertisement">Advertisement</h3>
+<p>APVE detects a message as advertisement if it has <strong>any ad-words</strong> below alongside a domain.
+You should write only the <strong>advertising resource</strong>, not the IP (example: <code>2b2t</code> instead of <code>2b2t.org</code>, and ad words are also maintained in <code>ad-words.yml</code>).
+Words to ad-words can be written with numbers.</p>
+<pre><code class="language-yaml">ad-words:
+- 10b10t
+- 123c
+- 1f2d
+# ...
+
+</code></pre>
+<h3 id="social-distribution">Social distribution</h3>
+<p>APVE will detect a message as SOCIAL_DIST if it has a social word alongside a domain.
+You should write social words the same way as ad words — no IP, only the advertising resource.</p>
+<pre><code class="language-yaml">social:
+- discord
+- telegram
+- tg
+# ...
+
+</code></pre>
+<h3 id="allowed-words">Allowed words</h3>
+<p>Responsible for avoiding false positives if a benign word has an inappropriate root or resembles a prohibited word.
+APVE will pass a word if it is identical to any of the <code>allowed-words</code>.</p>
+<pre><code class="language-yaml">allowed-words:
+- corn
+- mazb
+- scunthorpe
+# ...
+
+</code></pre>
+<pre><code class="language-yaml">adult-words:
+- pornhub
+- anasha
+- methemfethamin
+# ...
+
+</code></pre>
+<pre><code class="language-yaml">adult-roots:
+- porn
+- geroin
+- intim
+# ...
+
+</code></pre>
+<h3 id="staff-insults">Staff insults</h3>
+<p>APVE will detect a message as STAFF_INSULT if it contains a staff title alongside any insult word.</p>
+<pre><code class="language-yaml">staff-tituls:
+- admin
+- helper
+- sozdatel
+# ...
+
+</code></pre>
+<h3 id="identity-xenophobia">Identity &amp; Xenophobia</h3>
+<p>Neutral identity terms (<code>itendity-tituls</code> / <code>itendity-roots</code> in the default config) are not punishable on their own, only together with an insult. Direct xenophobic words and roots (<code>xenophoby-meaning-insult</code> and <code>xenophoby-meaning-roots</code>) are punishable on their own under the <code>xenophoby</code> violation block.</p>
+<pre><code class="language-yaml">itendity-tituls:
+- gay
+- ruskiy
+- ukrainec
+# ...
+
+itendity-roots:
+- lesbian
+- nonbinar
+- gomosex
+# ...
+
+xenophoby-meaning-insult:
+- churka
+- hohol
+- niga
+# ...
+
+xenophoby-meaning-roots:
+- churk
+- hohl
+- niga
+# ...
+
+</code></pre>
+<p>```</p>
 
 
 
